@@ -1,0 +1,89 @@
+import { expect, overflow, routes, test } from "./helpers";
+
+test("mobile drawer locks scroll, traps focus and closes with Escape", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/");
+  const open = page.getByRole("button", { name: "Open menu" });
+  await open.click();
+  const drawer = page.getByRole("dialog", { name: "Menu" });
+  await expect(drawer).toBeVisible();
+  await expect(open).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
+  await page.mouse.wheel(0, 800);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  for (let i = 0; i < 14; i++) {
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => !document.activeElement || document.activeElement === document.body || !!document.activeElement.closest("dialog"))).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+test("skip link is the first tab stop and moves to the content", async ({ page }) => {
+  await page.goto("/about");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: /skip to/i });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main$/);
+});
+
+test("bill stages work from the keyboard", async ({ page }) => {
+  await page.goto("/resources");
+  const first = page.getByRole("tab", { name: /Introduced/ });
+  await first.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: /Committee/ })).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("End");
+  await expect(page.getByRole("tab", { name: /President/ })).toBeFocused();
+});
+
+test("FAQ answers open", async ({ page }) => {
+  await page.goto("/get-involved");
+  const faq = page.locator("details").first();
+  await faq.locator("summary").click();
+  await expect(faq).toHaveAttribute("open", "");
+});
+
+test("content is visible without JavaScript", async ({ browser, isMobile, baseURL }) => {
+  test.skip(isMobile);
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.getByRole("heading", { name: /did you know/i }).scrollIntoViewIfNeeded();
+  await expect(page.getByText("seats in the House of Representatives")).toBeVisible();
+  await context.close();
+});
+
+test("no sideways scrolling or clipped headings from 360px to 1920px", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  test.setTimeout(240_000);
+  const problems: string[] = [];
+  for (const width of [360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      if ((await overflow(page)) > 0) problems.push(`${width} ${route}: page overflow`);
+      const clipped = await page.locator("h1, h2, h3").evaluateAll((hs) =>
+        hs.filter((h) => {
+          const range = document.createRange();
+          range.selectNodeContents(h);
+          const r = range.getBoundingClientRect();
+          return r.width > 0 && !h.closest(".sr-only") && (r.right > window.innerWidth + 1 || r.left < -1);
+        }).map((h) => h.textContent),
+      );
+      if (clipped.length) problems.push(`${width} ${route}: ${clipped.join(" | ")}`);
+    }
+  }
+  expect(problems).toEqual([]);
+});
+
+test("headline lines stay separate when motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const tops = await page.locator("h1 > span").evaluateAll((s) => s.map((x) => Math.round(x.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(tops.length);
+});

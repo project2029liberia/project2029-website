@@ -1,0 +1,66 @@
+# Build review
+
+## Design
+
+The Stitch export set the direction: parchment and navy editorial layout, large condensed headlines, the empty chair. The build keeps that and changes these:
+
+- Solid colour fields and open space in place of repeated outlined cards.
+- A different opening for each page.
+- The hero rings the empty gold chair. A 73-seat diagram carries the "who is in the room" question.
+- Exactly eleven stripes wherever the flag device appears.
+- Honest empty states where the export had sample stories and media.
+
+The original export was not modified.
+
+## Motion
+
+Headline line reveals, a red curtain over hero art, staggered stripes, the chair ring, one-time scroll reveals, pillar hover and focus panel, image zoom, button states, page fade, reading progress and section highlighting. All movement is off under `prefers-reduced-motion`. Only content below the screen is hidden before reveal, so the page reads without JavaScript.
+
+## Test results (24 December 2026, local production build)
+
+| Check | Result |
+|---|---|
+| Lint, type check | Pass |
+| Unit tests | 10 passed |
+| Playwright, desktop 1280 and mobile 390 | 111 passed, 9 skipped by design (tests that apply to one screen size) |
+| Playwright, drafts build | 4 passed |
+| axe (WCAG 2.0–2.2 A/AA and best practice), every route, menu, viewer, form errors | No violations |
+| Overflow and clipped headings at 360, 390, 430, 768, 1024, 1280, 1440, 1920 | None |
+| `npm audit` | 0 vulnerabilities |
+
+Tested in Chromium only. Safari, Firefox, real phones and screen readers have not been tested.
+
+## Lighthouse (local server, simulated throttling)
+
+| | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Desktop, 9 pages | 100 | 100 | 100 | 69 | 0.2–0.5 s | 0 |
+| Mobile, 9 pages | 93–100 | 100 | 100 | 69 | 0.8–3.1 s | 0 |
+
+- **SEO 69** is the intentional pre-launch `noindex`. Re-run after setting `NEXT_PUBLIC_SITE_LAUNCHED=true`.
+- **Mobile LCP** is over the 2.5 s target in simulation on `/pillars/politics-is-personal` (3.1 s) and marginally on `/pillars` (2.6 s). With applied (DevTools) throttling, the former measured 1.8 s. Measure field data after launch.
+- INP needs real-user data. Total blocking time was 90 ms or less.
+
+## Accessibility
+
+Skip link, one `h1` per page, visible focus, native dialogs that trap and return focus, arrow-key tabs, labelled fields with linked errors and a focused summary, status messages, 44 px or larger controls on primary actions, brand-approved colour pairs.
+
+## Security
+
+| Area | Measure |
+|---|---|
+| Input | zod on client and server; unknown fields dropped; 8 KB body limit; JSON only |
+| Output | React escaping; no user content is rendered as HTML |
+| CSRF | Origin must match the host; no cookies or sessions are used |
+| Spam and abuse | Honeypot, minimum fill time, 5 requests per 10 minutes per address |
+| Headers | CSP, HSTS, nosniff, frame denial, referrer and permissions policies; no `X-Powered-By` |
+| Secrets | Webhook URL and token are server-only; `.env*` ignored by git |
+| Links | External links use `noopener noreferrer` |
+| Data | Nothing kept in browser storage; no analytics or advertising cookies |
+
+Known limits:
+
+- The rate limiter is in memory. On several instances or serverless hosting, add a shared store or the host's firewall.
+- It trusts `X-Forwarded-For`, so the app must sit behind a proxy that sets it.
+- The CSP allows `'unsafe-inline'` scripts because pages are statically rendered. A nonce-based policy would make them dynamic.
+- Add a CAPTCHA or similar if spam appears once registration is real.
