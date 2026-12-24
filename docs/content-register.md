@@ -47,10 +47,10 @@ The Constitution text is the 1986 version with amendments as published by the so
 1. The sign-off "Our seat. Our future." (the guidelines call it proposed).
 2. The pillar name "Invest in Us" (a working name).
 3. All draft copy listed above, and the four resource guides and PDFs.
-4. The three Get Involved pathways (young Liberian, mentor, institution). They are proposals, not operating programmes.
-5. The 18+ rule on the form.
+4. The Google Form names five pillars (Identify, Prepare, Organize, Elect, Account); the website shows the seven from the Brand Guidelines. Decide which is right.
+5. The website says registration is for people aged 18 or over, but the Google Form does not ask for age.
 6. The privacy notice (needs legal review), and a contact address for data requests.
-7. Where form submissions are stored, who reads them and how long they are kept.
+7. Who can read the Google Form responses and how long they are kept.
 8. A way for readers to report a wrong figure. The "Did You Know?" page invites this, and no channel exists yet.
 9. The illustrations. Two were cropped from the Stitch export; six were generated with an AI image model for this build. All are captioned "Illustration" and show no real person.
 10. Official logo files. The SVGs in `public/brand` were extracted from the vector artwork in the Brand Guidelines PDF; replace them with the master files.

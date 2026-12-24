@@ -16,12 +16,9 @@ for (const route of routes) {
   });
 }
 
-test("axe: open viewer and form errors", async ({ page }) => {
+test("axe: open image viewer", async ({ page }) => {
   await page.goto("/gallery-video");
   await page.getByRole("button", { name: /Open larger view/ }).first().click();
-  expect(await scan(page)).toEqual([]);
-  await page.goto("/get-involved");
-  await page.getByRole("button", { name: "Try the demo submission" }).click();
   expect(await scan(page)).toEqual([]);
 });
 

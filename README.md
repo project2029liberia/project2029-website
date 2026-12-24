@@ -69,9 +69,11 @@ Each item has a `status`: `placeholder` (hidden unless drafts are on), `sourced`
 - **Video:** add its YouTube id to `allVideos` in the same file. It loads from `youtube-nocookie.com` only after the visitor presses play.
 - **Figure:** add it to `src/content/facts.ts` with a source in `sources.ts`, and record it in the content register.
 
-## Connecting the form
+## Forms
 
-Without `INTEREST_WEBHOOK_URL` the form is a labelled demo: answers are validated and discarded, and nothing is stored.
+Registrations go through the team's Google Form, embedded on `/get-involved`. Its public link is `membershipFormUrl` in `src/content/site.ts`; responses are managed in Google Forms.
+
+The site also has its own short note-of-interest form. It is hidden unless `INTEREST_WEBHOOK_URL` is set (or drafts are on, where it runs as a labelled demo that stores nothing).
 
 With it, the server sends a `POST` with JSON (`name`, `contact`, `county`, `pathway`, `organisation`, `message`, `consent`, `submittedAt`) and, if set, `Authorization: Bearer <token>`. Any 2xx response counts as delivered. Anything else shows the visitor an error saying nothing was saved. Point it at a CRM, a database function or an automation tool that stores the data securely.
 
@@ -84,7 +86,7 @@ Before launch:
 1. Clear the approvals in [docs/content-register.md](docs/content-register.md).
 2. Set the variables above, with the real domain.
 3. Put HTTPS and a proxy that sets `X-Forwarded-For` in front of the app (managed hosts do).
-4. Connect the form and send one real test submission.
+4. Send one real test submission through the Google Form.
 5. Have the privacy notice reviewed.
 
 See [docs/review.md](docs/review.md) for design notes, test results and security review.
