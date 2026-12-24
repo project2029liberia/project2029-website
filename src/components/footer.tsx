@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="on-dark bg-navy text-parchment pb-16">
       <Stripes className="h-11" />
       <div className="wrap py-16">
-        <p className="t-display">Our seat. <span className="text-gold">Our future.</span></p>
+        <p className="t-display">Our future. Our voices. <span className="text-gold">Our seat at the table.</span></p>
         <div className="mt-14 grid gap-12 border-t border-parchment/30 pt-12 md:grid-cols-12">
           <div className="md:col-span-3">
             <Logo variant="stacked-dark" className="h-auto w-32" />
@@ -16,7 +16,7 @@ export function Footer() {
           <nav aria-label="Footer" className="md:col-span-5">
             <h2 className="t-kicker text-gold">Explore</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-8 min-[420px]:grid-cols-2">
-              {[...navigation, { href: "/privacy", label: "Privacy" }].map((item) => (
+              {[...navigation, { href: "/did-you-know", label: "Did You Know?" }, { href: "/privacy", label: "Privacy" }].map((item) => (
                 <li key={item.href}><Link href={item.href} className="inline-flex min-h-11 items-center hover:text-gold hover:underline">{item.label}</Link></li>
               ))}
             </ul>

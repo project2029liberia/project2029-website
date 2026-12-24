@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...navigation.map((n) => n.href),
     "/privacy",
     ...pillars.map((p) => `/pillars/${p.slug}`),
+    "/did-you-know",
     ...resources.map((r) => `/resources/${r.slug}`),
     ...visibleStories(false).map((s) => `/youth-voices/${s.slug}`),
   ];

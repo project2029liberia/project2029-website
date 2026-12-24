@@ -22,7 +22,7 @@ export { expect };
 
 export const routes = [
   "/", "/about", "/pillars",
-  ...["seat-at-the-table", "invest-in-us", "politics-is-personal", "youth-voices-matter", "its-in-your-hands", "did-you-know", "join-register-show-up"].map((s) => `/pillars/${s}`),
+  ...["identify", "vet", "prepare", "elect", "account"].map((s) => `/pillars/${s}`), "/did-you-know",
   "/youth-voices", "/resources",
   ...["bill-to-law", "who-can-stand", "legislature-at-a-glance", "public-money"].map((s) => `/resources/${s}`),
   "/gallery-video", "/get-involved", "/privacy",

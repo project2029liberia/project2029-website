@@ -48,7 +48,7 @@ Copy `.env.example` to `.env.local`.
 
 ## Routes
 
-`/`, `/about`, `/pillars`, `/pillars/[slug]` (7), `/youth-voices`, `/youth-voices/[slug]` (drafts only until stories exist), `/resources`, `/resources/[slug]` (4), `/gallery-video`, `/get-involved`, `/privacy`, plus `/api/interest`, sitemap, robots and social image.
+`/`, `/about`, `/pillars`, `/pillars/[slug]` (5), `/did-you-know`, `/youth-voices`, `/youth-voices/[slug]` (drafts only until stories exist), `/resources`, `/resources/[slug]` (4), `/gallery-video`, `/get-involved`, `/privacy`, plus `/api/interest`, sitemap, robots and social image.
 
 ## Where things live
 

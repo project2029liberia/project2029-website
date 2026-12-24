@@ -5,7 +5,7 @@ import { Art } from "@/components/art";
 import { Logo, Marker, Star } from "@/components/brand";
 import { Lines } from "@/components/page-opening";
 import { SectionNav } from "@/components/section-nav";
-import { commitments, coreValues, positioning, rallyingLine, statements, yollaiRole } from "@/content/identity";
+import { commitments, coreValues, positioningMore, statements, yollaiRole } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -31,7 +31,7 @@ export default function About() {
           <h1 className="t-shout mt-6 text-navy"><Lines lines={["Who", "we are."]} /></h1>
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
             <p className="t-statement rise lg:col-span-8 lg:col-start-5" style={{ "--d": "0.25s" } as React.CSSProperties}>{site.description}</p>
-            <p className="t-lead lg:col-span-8 lg:col-start-5">{positioning}</p>
+            <p className="t-lead lg:col-span-8 lg:col-start-5">{positioningMore}</p>
           </div>
         </div>
       </header>
@@ -57,7 +57,7 @@ export default function About() {
               </div>
             ))}
           </dl>
-          <p data-reveal="up" className="t-statement mt-14 text-navy">{rallyingLine}</p>
+          <p data-reveal="up" className="t-statement mt-14 text-navy">{site.signOff}</p>
         </div>
       </section>
 

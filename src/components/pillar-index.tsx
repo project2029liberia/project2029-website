@@ -10,15 +10,12 @@ import { SeatField } from "./art";
 
 /** On the index, pillar 01 uses the seat field so the hero's table is not repeated. */
 function Panel({ pillar }: { pillar: Pillar }) {
-  const art = pillar.art === "emptySeat" || pillar.art === "seats" || pillar.art === "figure" ? null : illustrations[pillar.art];
+  const art = pillar.art === "emptySeat" ? null : illustrations[pillar.art];
   return (
     <div className={`relative flex h-full flex-col justify-between overflow-hidden p-8 ${toneClass[pillar.tone]}`}>
-      <p className="t-statement max-w-[22ch]">{pillar.question}</p>
+      <p className="t-lead">{pillar.detail}</p>
       <div className="relative mt-6 flex min-h-0 flex-1 items-end justify-center">
         {pillar.art === "emptySeat" && <SeatField className="h-full w-full" />}
-        {pillar.art === "figure" && (
-          <p className="t-number self-center text-gold">73<span className="t-subhead block text-center text-parchment">House seats</span></p>
-        )}
         {art && (
           <Image src={art.src} alt="" sizes="(min-width: 64rem) 40vw, 100vw"
             className={`h-full max-h-full w-full ${pillar.art === "raisedHands" ? "object-contain object-bottom brightness-0 invert" : "object-contain"}`} />

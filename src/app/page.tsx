@@ -96,8 +96,8 @@ export default function Home() {
       <section aria-labelledby="pillars-heading" className="grain">
         <div className="wrap section">
           <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 id="pillars-heading" data-reveal="up" className="t-display text-navy">Seven pillars.<br />One seat.</h2>
-            <p data-reveal="up" className="t-lead max-w-sm">Choose where to begin. Each pillar opens into its own story, questions and things you can do.</p>
+            <h2 id="pillars-heading" data-reveal="up" className="t-display text-navy">Five pillars.<br />One seat.</h2>
+            <p data-reveal="up" className="t-lead max-w-sm">Choose where to begin. Each pillar opens into what it means and the work it involves.</p>
           </div>
           <PillarIndex />
           <Link href="/pillars" className="link-arrow mt-8 text-navy">See how the pillars connect <ArrowRight aria-hidden="true" size={16} /></Link>
@@ -143,7 +143,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Link href="/pillars/politics-is-personal" className="btn btn-parchment mt-6">Make it personal <ArrowRight aria-hidden="true" size={16} /></Link>
+            <Link href="/resources/public-money" className="btn btn-parchment mt-6">Make it personal <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
           <Art art={illustrations.everydayCosts} tone="light" sizes="(min-width: 64rem) 36vw, 90vw" className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none lg:self-center" />
         </div>
@@ -164,6 +164,7 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          <Link href="/did-you-know" className="link-arrow mt-12 text-navy">More on Did You Know? <ArrowRight aria-hidden="true" size={16} /></Link>
         </div>
       </section>
 

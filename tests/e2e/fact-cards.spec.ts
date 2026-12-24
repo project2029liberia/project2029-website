@@ -4,7 +4,7 @@ import { expect, test } from "./helpers";
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 test("Did you know deck shuffles by drag, click, button and arrow key", async ({ page }) => {
-  await page.goto("/pillars/did-you-know");
+  await page.goto("/did-you-know");
   // The original figures stay where they were; the deck is its own section.
   await expect(page.getByRole("region", { name: "Sourced figures" }).getByRole("listitem")).toHaveCount(4);
   const deck = page.getByRole("group", { name: "Did you know? cards" });

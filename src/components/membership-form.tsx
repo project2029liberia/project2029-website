@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { membershipFormUrl } from "@/content/site";
+import { membershipFormUrl, site } from "@/content/site";
 import { Logo, Stripes } from "./brand";
 
 export function MembershipForm() {
@@ -30,7 +30,7 @@ export function MembershipForm() {
             className="block h-[75dvh] min-h-[36rem] w-full bg-white"
           />
         </div>
-        <p className="t-statement bg-red px-6 py-4 text-center text-white">Our seat. Our future.</p>
+        <p className="t-statement bg-red px-6 py-4 text-center text-white">{site.signOff}</p>
       </div>
     </div>
   );

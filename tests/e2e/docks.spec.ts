@@ -1,6 +1,6 @@
 import { expect, test } from "./helpers";
 
-for (const path of ["/about", "/pillars", "/pillars/did-you-know", "/youth-voices", "/resources", "/gallery-video", "/get-involved", "/privacy"]) {
+for (const path of ["/about", "/pillars", "/did-you-know", "/youth-voices", "/resources", "/gallery-video", "/get-involved", "/privacy"]) {
   test(`Watch and Follow us are on ${path}`, async ({ page }) => {
     await page.goto(path);
     for (const name of ["Watch", "Follow us"]) {

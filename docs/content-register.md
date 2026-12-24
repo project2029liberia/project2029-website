@@ -21,7 +21,7 @@ Status: **Sourced** = matches the cited document, not yet approved by Project 20
 | Representatives serve 6 years, Senators 9 | who-can-stand, fact sheet | C Arts. 48, 45 | 1986 | Sourced |
 | Both houses must pass legislation | bill-to-law, bill steps | C Art. 29 | 1986 | Sourced |
 | Revenue bills start in the House | Home, bill-to-law, public-money | C Art. 34(d)(i) | 1986 | Sourced |
-| The Legislature levies taxes, borrows and appropriates | Home, pillar 3, fact sheet | C Art. 34(d) | 1986 | Sourced |
+| The Legislature levies taxes, borrows and appropriates | Home, fact sheet | C Art. 34(d) | 1986 | Sourced |
 | The Legislature can create counties and sub-divisions | fact sheet | C Art. 34 | 1986 | Sourced |
 | Each house sets rules and committees | bill-to-law | C Art. 38 | 1986 | Sourced |
 | Presidential approval, veto, two-thirds override, 20 days | bill-to-law | C Art. 35 | 1986 | Sourced |
@@ -38,25 +38,23 @@ The Constitution text is the 1986 version with amendments as published by the so
 | "A flagship initiative of … (YOLLAI)"; not separately registered | Brand Guidelines | Brand |
 | Non-partisan; no candidate or party endorsement | Brand Guidelines | Brand |
 | Consent rules for words and photographs, including under-18s | Brand Guidelines | Brand |
-| Pillar names and audiences | Brand Guidelines | Brand |
-| Pillar explanations, questions and "what you can do" actions | Written for this build | Draft |
+| Pillar names, aims, descriptions and key activities | Public Identity & Positioning Framework | Working draft |
+| Did You Know page text and actions | Written for this build | Draft |
 | About page narrative, FAQs, privacy notice | Written for this build | Draft |
 
 ## Needs team approval
 
-1. The sign-off "Our seat. Our future." (the guidelines call it proposed).
-2. The pillar name "Invest in Us" (a working name).
+1. The sign-off is now "Our future. Our voices. Our seat at the table.", from the identity framework; the Brand Guidelines proposed "Our seat. Our future.".
+2. The five pillars replace the seven campaign themes of the Brand Guidelines.
 3. All draft copy listed above, and the four resource guides and PDFs.
-4. The Google Form names five pillars (Identify, Prepare, Organize, Elect, Account); the website shows the seven from the Brand Guidelines. Decide which is right.
+4. The Google Form names the pillars Identify, Prepare, Organize, Elect, Account; the framework and website say Vet, not Organize. Correct the form.
 5. The website says registration is for people aged 18 or over, but the Google Form does not ask for age.
 6. The privacy notice (needs legal review), and a contact address for data requests.
 7. Who can read the Google Form responses and how long they are kept.
 8. A way for readers to report a wrong figure. The "Did You Know?" page invites this, and no channel exists yet.
 9. The illustrations. Two were cropped from the Stitch export; six were generated with an AI image model for this build. All are captioned "Illustration" and show no real person.
-10. The "Public Identity & Positioning Framework" is a working draft: confirm its wording before launch. Its mission, vision, purpose, values, proposed commitments and YOLLAI wording are on the About page, its five strategic pillars on the Pillars page, and its introduction on Get Involved.
-11. Its five strategic pillars (Identify, Vet, Prepare, Elect, Account) differ from the Google Form's (Organize, not Vet) and sit beside the website's seven.
-12. It offers "Our future. Our voices. Our seat at the table." alongside the sign-off in item 1.
-13. Confirm YOLLAI's registration status before describing it as a registered organisation.
+10. The "Public Identity & Positioning Framework" is a working draft: confirm its wording before launch. Its mission, vision, purpose, values, proposed commitments and YOLLAI wording are on the About page, its five strategic pillars are the site's pillars, and its introduction on Get Involved.
+11. Confirm YOLLAI's registration status before describing it as a registered organisation.
 10. Official logo files. The SVGs in `public/brand` were extracted from the vector artwork in the Brand Guidelines PDF; replace them with the master files.
 11. The domain name, and whether YOLLAI approves the public launch.
 
