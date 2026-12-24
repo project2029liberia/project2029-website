@@ -144,10 +144,3 @@ details[open] .faq-icon { rotate: 45deg; }
 
 @media print { header, footer, .no-print { display: none !important; } [data-reveal] { opacity: 1 !important; transform: none !important; } }
 
-/* Fact card swapping into view. */
-@keyframes fact-in {
-  from { opacity: 0; transform: translateX(1.5rem); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fact-in { animation: fact-in 0.35s var(--ease-out-soft) both; }
-}

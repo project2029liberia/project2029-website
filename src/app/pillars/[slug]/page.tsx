@@ -51,14 +51,6 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
         </div>
       </header>
 
-      {pillar.slug === "did-you-know" && (
-        <div className="grain">
-          <div className="wrap section pb-0!">
-            <FactCards facts={facts} />
-          </div>
-        </div>
-      )}
-
       <div className="wrap section grid gap-14 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           {pillar.explanation.map((p, n) => <p key={p} data-reveal="up" className={n === 0 ? "t-statement text-navy" : "t-lead"}>{p}</p>)}
@@ -73,7 +65,36 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
         </section>
       </div>
 
-      <section aria-labelledby="resources-h" className="wrap pb-[clamp(4rem,9vw,8.5rem)]">
+      {pillar.slug === "did-you-know" && (
+        <>
+          <section aria-label="Sourced figures" className="bg-white">
+            <ul className="wrap section grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+              {facts.map((f) => (
+                <li key={f.id} className="border-t-4 border-navy pt-4">
+                  <p className="font-shout text-8xl leading-none text-red">{f.figure}</p>
+                  <p className="t-subhead mt-3 text-navy">{f.label}</p>
+                  <SourceLine source={f.source} locator={f.locator} className="mt-3 text-stone" />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="swap-h" className="grain">
+            <div className="wrap section grid items-center gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <FactCards facts={facts} />
+              </div>
+              <div className="lg:col-span-6 lg:col-start-7">
+                <h2 id="swap-h" className="t-title text-navy">Pass it on.</h2>
+                <p className="t-lead mt-5">Drag the top card aside, or click it, to shuffle to the next fact. Each one names its source, so you can check it before you share it.</p>
+                <Link href="/resources" className="link-arrow mt-6 text-navy">Explore the resources <ArrowRight aria-hidden="true" size={16} /></Link>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      <section aria-labelledby="resources-h" className={`wrap pb-[clamp(4rem,9vw,8.5rem)] ${pillar.slug === "did-you-know" ? "pt-[clamp(4rem,9vw,8.5rem)]" : ""}`}>
         <h2 id="resources-h" className="t-title text-navy">Read more</h2>
         <ul className="mt-8 border-t-2 border-navy">
           {pillar.resources.map((slug) => {
