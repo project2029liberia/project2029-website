@@ -66,7 +66,7 @@ test("5: Home → Gallery & Video → filters and image viewer", async ({ page }
 });
 
 test("6: Home → Get Involved → validation → demo confirmation", async ({ page }, info) => {
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `journey-${info.project.name}-${info.retry}` });
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `journey-${info.project.name}-${info.retry}-${info.repeatEachIndex}-${Date.now()}` });
   await navigate(page, "Get Involved");
   await expect(page.getByText("Demonstration form.")).toBeVisible();
   const send = page.getByRole("button", { name: "Try the demo submission" });

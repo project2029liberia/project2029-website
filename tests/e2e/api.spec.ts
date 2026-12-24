@@ -2,10 +2,13 @@ import { expect, test } from "@playwright/test";
 
 const valid = { name: "Test Person", contact: "test@example.org", county: "Bong", pathway: "young", consent: true, website: "", elapsedMs: 5000 };
 
+// Unique per run so repeats and retries do not share a rate-limit bucket.
+const run = `${process.pid}-${Date.now()}-${Math.random()}`;
+
 test.describe("interest endpoint guards", () => {
   test.skip(({ isMobile }) => isMobile);
   const headers = (baseURL: string, ip: string, extra: Record<string, string> = {}) => ({
-    origin: baseURL, "content-type": "application/json", "x-forwarded-for": ip, ...extra,
+    origin: baseURL, "content-type": "application/json", "x-forwarded-for": `${ip}-${run}`, ...extra,
   });
 
   test("accepts a valid demo submission and says it is a demo", async ({ request, baseURL }) => {
@@ -29,7 +32,8 @@ test.describe("interest endpoint guards", () => {
 
   test("rate limits one address", async ({ request, baseURL }) => {
     const codes: number[] = [];
-    for (let i = 0; i < 6; i++) codes.push((await request.post("/api/interest", { headers: headers(baseURL!, "flood"), data: valid })).status());
+    const key = `flood-${Math.random()}`;
+    for (let i = 0; i < 6; i++) codes.push((await request.post("/api/interest", { headers: headers(baseURL!, key), data: valid })).status());
     expect(codes).toEqual([200, 200, 200, 200, 200, 429]);
   });
 });

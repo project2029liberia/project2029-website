@@ -8,7 +8,7 @@ export function Art({ art, sizes, priority, className = "", imgClassName = "", c
   return (
     <figure className={className}>
       <div data-reveal={priority ? undefined : "clip"} className="overflow-hidden">
-        <Image src={art.src} alt={art.alt} sizes={sizes} quality={priority ? 75 : 85} priority={priority} fetchPriority={priority ? "high" : undefined} placeholder="blur" className={`h-auto w-full ${imgClassName}`} />
+        <Image src={art.src} alt={art.alt} sizes={sizes} quality={priority ? 75 : 85} priority={priority} fetchPriority={priority ? "high" : undefined} placeholder={priority ? "empty" : "blur"} className={`h-auto w-full ${imgClassName}`} />
       </div>
       {caption && (
         <figcaption className={`t-caption mt-2 flex flex-wrap justify-between gap-x-4 ${tone === "light" ? "text-parchment" : "text-stone"}`}>

@@ -79,10 +79,11 @@
   .field:focus { border-color: var(--color-navy); box-shadow: 0 0 0 3px var(--color-gold); }
   .field[aria-invalid="true"] { border-color: var(--color-red); }
 
-  /* Paper grain: tiny inline noise, never placed over imagery. */
+  /* Paper grain: tiny inline noise, never placed over imagery. Drawn as a mask over a flat
+     colour: a background image would be counted as the page's largest paint and delay it. */
   .grain { position: relative; isolation: isolate; }
-  .grain::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.16;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .grain::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.16; background-color: rgb(170 160 137);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .halftone { background-image: radial-gradient(currentColor 1.1px, transparent 1.3px); background-size: 9px 9px; }
 
   .prose-civic > * + * { margin-top: 1.25rem; }

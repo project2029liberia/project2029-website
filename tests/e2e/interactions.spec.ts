@@ -87,3 +87,22 @@ test("headline lines stay separate when motion is reduced", async ({ page }) => 
   const tops = await page.locator("h1 > span").evaluateAll((s) => s.map((x) => Math.round(x.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(tops.length);
 });
+
+test("header does not jitter near the top of a page", async ({ page }) => {
+  await page.goto("/resources");
+  for (let y = 0; y <= 80; y += 4) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(50);
+    const flips = await page.evaluate(async () => {
+      const bar = document.querySelector("header > div")!;
+      let changes = 0;
+      let last = bar.className;
+      const observer = new MutationObserver(() => { if (bar.className !== last) { changes++; last = bar.className; } });
+      observer.observe(bar, { attributes: true });
+      await new Promise((r) => setTimeout(r, 250));
+      observer.disconnect();
+      return changes;
+    });
+    expect(flips, `scroll position ${y}`).toBe(0);
+  }
+});

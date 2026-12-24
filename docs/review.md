@@ -22,7 +22,7 @@ Headline line reveals, a red curtain over hero art, staggered stripes, the chair
 |---|---|
 | Lint, type check | Pass |
 | Unit tests | 10 passed |
-| Playwright, desktop 1280 and mobile 390 | 111 passed, 9 skipped by design (tests that apply to one screen size) |
+| Playwright, desktop 1280 and mobile 390 | 113 passed, 9 skipped by design (tests that apply to one screen size) |
 | Playwright, drafts build | 4 passed |
 | axe (WCAG 2.0–2.2 A/AA and best practice), every route, menu, viewer, form errors | No violations |
 | Overflow and clipped headings at 360, 390, 430, 768, 1024, 1280, 1440, 1920 | None |
@@ -35,11 +35,11 @@ Tested in Chromium only. Safari, Firefox, real phones and screen readers have no
 | | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
 | Desktop, 9 pages | 100 | 100 | 100 | 69 | 0.2–0.5 s | 0 |
-| Mobile, 9 pages | 93–100 | 100 | 100 | 69 | 0.8–3.1 s | 0 |
+| Mobile, 9 pages | 98–100 | 100 | 100 | 69 | 0.8–2.3 s | 0 |
 
 - **SEO 69** is the intentional pre-launch `noindex`. Re-run after setting `NEXT_PUBLIC_SITE_LAUNCHED=true`.
-- **Mobile LCP** is over the 2.5 s target in simulation on `/pillars/politics-is-personal` (3.1 s) and on `/pillars` (2.6–2.9 s across runs). With applied (DevTools) throttling, the former measured 1.8 s. Measure field data after launch.
-- INP needs real-user data. Total blocking time was 90 ms or less.
+- **Mobile LCP** is within the 2.5 s target on all nine pages audited. Youth Voices is closest to it (2.3 s). Two habits keep it there: paper grain is drawn as a mask, not a background image, and above-the-fold images have no blur placeholder.
+- INP needs real-user data. Total blocking time was 70 ms or less.
 
 ## Accessibility
 
