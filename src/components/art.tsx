@@ -2,14 +2,34 @@ import Image from "next/image";
 import { useId } from "react";
 import type { Illustration } from "@/content/illustrations";
 
+/**
+ * Spotlight on the empty chair in the council-table artwork: the room dims, the seat stays lit.
+ * Its parent must be positioned and exactly the artwork's shape.
+ */
+export function SeatSpotlight() {
+  return (
+    <>
+      <span aria-hidden="true" className="seat-spotlight absolute inset-0" />
+      <span aria-hidden="true" className="absolute left-[18.2%] top-[50.4%] -ml-[6%] -mt-[6%] aspect-square w-[12%]">
+        <span className="seat-pulse absolute inset-0 rounded-full border-4 border-gold" />
+        <span className="seat-ring absolute inset-0 rounded-full border-[5px] border-gold" />
+        <span className="seat-tag t-kicker absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap bg-gold px-3 py-2 text-ink after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-x-8 after:border-t-8 after:border-x-transparent after:border-t-gold">
+          Your seat?
+        </span>
+      </span>
+    </>
+  );
+}
+
 /** Every illustrated scene is captioned "Illustration", per the brand guardrails. */
 export function Art({ art, sizes, priority, className = "", imgClassName = "", caption = true, tone = "dark" }: {
   art: Illustration; sizes: string; priority?: boolean; className?: string; imgClassName?: string; caption?: boolean; tone?: "dark" | "light";
 }) {
   return (
     <figure className={className}>
-      <div data-reveal={priority ? undefined : "clip"} className="overflow-hidden">
+      <div data-reveal={priority ? undefined : "clip"} className="relative overflow-hidden">
         <Image src={art.src} alt={art.alt} sizes={sizes} quality={priority ? 75 : 85} priority={priority} fetchPriority={priority ? "high" : undefined} placeholder={priority ? "empty" : "blur"} className={`h-auto w-full ${imgClassName}`} />
+        {art.id === "empty-seat" && <SeatSpotlight />}
       </div>
       {caption && (
         <figcaption className={`t-caption mt-2 flex flex-wrap justify-between gap-x-4 ${tone === "light" ? "text-parchment" : "text-stone"}`}>
