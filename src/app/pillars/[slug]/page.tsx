@@ -38,7 +38,9 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
             </div>
             <div className="lg:col-span-6">
               <Art art={art} priority tone={onDark ? "light" : "dark"} sizes="(min-width: 64rem) 45vw, 70vw"
-                className="mx-auto max-w-2xl" imgClassName={`max-h-[22rem] object-contain lg:max-h-[34rem] ${pillar.art === "raisedHands" ? "brightness-0 invert" : ""}`} />
+                // The spotlight needs the frame to match the artwork, so this one is limited by width only.
+                className={`mx-auto ${pillar.art === "emptySeat" ? "max-w-[30rem] lg:max-w-2xl" : "max-w-2xl"}`}
+                imgClassName={pillar.art === "emptySeat" ? "" : `max-h-[22rem] object-contain lg:max-h-[34rem] ${pillar.art === "raisedHands" ? "brightness-0 invert" : ""}`} />
             </div>
           </div>
         </div>

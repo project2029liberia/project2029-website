@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SeatSpotlight } from "@/components/art";
 import { Lines } from "@/components/page-opening";
 import { illustrations } from "@/content/illustrations";
 import { pillars, type Pillar, toneClass } from "@/content/pillars";
@@ -16,8 +17,11 @@ function Visual({ p, wide }: { p: Pillar; wide: boolean }) {
   const art = illustrations[p.art];
   return (
     <figure>
-      <Image src={art.src} alt={art.alt} sizes={wide ? "(min-width: 64rem) 50vw, 100vw" : "(min-width: 64rem) 30vw, 100vw"}
-        className={`mx-auto h-auto w-full ${wide ? "" : "max-h-80 object-contain"} ${p.art === "raisedHands" ? "brightness-0 invert" : ""}`} />
+      <div className="relative">
+        <Image src={art.src} alt={art.alt} sizes={wide ? "(min-width: 64rem) 50vw, 100vw" : "(min-width: 64rem) 30vw, 100vw"}
+          className={`mx-auto h-auto w-full ${wide ? "" : "max-h-80 object-contain"} ${p.art === "raisedHands" ? "brightness-0 invert" : ""}`} />
+        {p.art === "emptySeat" && <SeatSpotlight />}
+      </div>
       <figcaption className="t-caption mt-2 font-bold uppercase tracking-widest">Illustration</figcaption>
     </figure>
   );
