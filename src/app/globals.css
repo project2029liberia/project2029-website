@@ -116,7 +116,8 @@
   .seat-ring { animation: seat-ring 1.1s var(--ease-out-soft) 1s both; }
   .seat-pulse { animation: seat-pulse 0.95s ease-out 2.1s 3; }
   .seat-tag { animation: seat-tag 0.5s var(--ease-out-soft) 1.9s both; }
-  .navigated .page-enter { animation: page-enter 0.35s var(--ease-out-soft) both; }
+  /* "backwards", never "both": a transform held after the animation would unstick every fixed element inside. */
+  .navigated .page-enter { animation: page-enter 0.35s var(--ease-out-soft) backwards; }
 
   /* Scroll reveals: the observer marks below-screen content with data-wait, then data-in. */
   [data-reveal="up"][data-wait] { transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft); transition-delay: var(--d, 0s); }

@@ -1,0 +1,11 @@
+import { expect, test } from "./helpers";
+
+// Motion is left on: the fault only appeared once the page transition had run.
+test("Watch and Follow us stay on screen after navigating home", async ({ page }) => {
+  await page.goto("/about");
+  await page.locator('header a[href="/"]').first().click();
+  await expect(page).toHaveURL("/");
+  for (const name of ["Watch", "Follow us"]) {
+    await expect(page.getByRole("button", { name })).toBeInViewport();
+  }
+});
