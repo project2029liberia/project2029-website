@@ -60,3 +60,37 @@ test("video player says so when there is nothing to show", async ({ page }) => {
   await dock.getByRole("button", { name: "Watch" }).click();
   await expect(dock.getByText("No videos published yet.")).toBeVisible();
 });
+
+test("video player can be dragged larger from its edge, top and keyboard", async ({ page }) => {
+  await page.route("**/api/videos", (r) => r.fulfill({ json: feed }));
+  await page.goto("/about");
+  const dock = page.getByRole("complementary", { name: "Latest videos" });
+  await dock.getByRole("button", { name: "Watch" }).click();
+  const handle = dock.getByRole("separator", { name: "Resize video player" });
+  const widthOf = async () => (await dock.boundingBox())!.width;
+  const drag = async (x: number, y: number, dx: number, dy: number) => {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 6 });
+    await page.mouse.up();
+  };
+
+  const start = await widthOf();
+  const edge = (await handle.boundingBox())!;
+  await drag(edge.x + edge.width / 2, edge.y + 20, 90, 0);
+  const wider = await widthOf();
+  expect(wider).toBeGreaterThan(start + 50);
+
+  const box = (await dock.boundingBox())!;
+  await drag(box.x + 40, box.y, 0, 200); // drag the top edge down to shrink again
+  expect(await widthOf()).toBeCloseTo(start, 0);
+
+  await handle.focus();
+  await page.keyboard.press("ArrowRight");
+  expect(await widthOf()).toBeGreaterThan(start);
+  // However far it is pulled, it stays on screen.
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowRight");
+  const full = (await dock.boundingBox())!;
+  expect(full.x + full.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(full.y).toBeGreaterThanOrEqual(0);
+});
