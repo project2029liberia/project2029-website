@@ -23,7 +23,12 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 85],
+    // Thumbnails are fetched by our server, so visitors do not contact YouTube until they press play.
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+  },
   async headers() {
     return [
       {

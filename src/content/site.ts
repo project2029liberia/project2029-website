@@ -9,6 +9,12 @@ export const site = {
 /** The team's public Google Form. Only the responder link belongs here, never the editor link. */
 export const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd-IkSv4h2JgFaQfgys4zb8HfiggGwsvCqCKRlKzS1RdCQnjA/viewform";
 
+/**
+ * The team's YouTube channel id (starts "UC"). The video player fills itself from it.
+ * The YOUTUBE_CHANNEL_ID environment variable overrides this.
+ */
+export const youtubeChannelId: string = "";
+
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Project 2029" },
