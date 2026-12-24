@@ -71,7 +71,7 @@ Each item has a `status`: `placeholder` (hidden unless drafts are on), `sourced`
 
 ## Video player
 
-The home page has a collapsible player for recent uploads. Set `youtubeChannelId` in `src/content/site.ts` (or the `YOUTUBE_CHANNEL_ID` variable) to the channel id, which starts with `UC`. It refreshes hourly from the channel's public feed and needs no API key. Until then it says no videos are published.
+The home page has a collapsible player for recent uploads. Set `youtubeChannelId` in `src/content/site.ts` (or the `YOUTUBE_CHANNEL_ID` variable) to the channel id, which starts with `UC`. It refreshes hourly from the channel's public feed and needs no API key. It is set to the team's channel; until a video is uploaded it says none are published.
 
 ## Forms
 

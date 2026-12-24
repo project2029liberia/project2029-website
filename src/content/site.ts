@@ -13,11 +13,12 @@ export const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd-Ik
  * The team's YouTube channel id (starts "UC"). The video player fills itself from it.
  * The YOUTUBE_CHANNEL_ID environment variable overrides this.
  */
-export const youtubeChannelId: string = "";
+export const youtubeChannelId: string = "UCAr6HPQ1kYf0txyGfrKXyog"; // youtube.com/@Project2029Liberia
 
 export const socialLinks = [
   { name: "Facebook", handle: "Project 2029", href: "https://www.facebook.com/share/1CkPzF6xfC/" },
   { name: "Instagram", handle: "@project2029_lib", href: "https://www.instagram.com/project2029_lib" },
+  { name: "YouTube", handle: "@Project2029Liberia", href: "https://www.youtube.com/@Project2029Liberia" },
 ] as const;
 
 export const navigation = [
