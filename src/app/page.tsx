@@ -39,7 +39,15 @@ function Hero() {
           <div className="curtain relative flex-1 overflow-hidden [container-type:size] max-lg:aspect-[4/3]">
             <div className="absolute left-[max((100cqw-max(100cqw,136.75cqh))*0.4,max(100cqw,136.75cqh)*-0.1)] top-1/2 aspect-[1102/806] w-[max(100cqw,136.75cqh)] -translate-y-1/2">
               <Image src={art.src} alt={art.alt} priority fetchPriority="high" fill sizes="(min-width: 64rem) 70vw, 100vw" quality={75} className="object-cover" />
-              <span aria-hidden="true" className="seat-ring absolute left-[18.2%] top-[50.4%] -ml-[5.5%] -mt-[5.5%] aspect-square w-[11%] rounded-full border-[3px] border-gold" />
+              {/* Spotlight on the empty chair: the room dims, the seat stays lit. */}
+              <span aria-hidden="true" className="seat-spotlight absolute inset-0" />
+              <span aria-hidden="true" className="absolute left-[18.2%] top-[50.4%] -ml-[6%] -mt-[6%] aspect-square w-[12%]">
+                <span className="seat-pulse absolute inset-0 rounded-full border-4 border-gold" />
+                <span className="seat-ring absolute inset-0 rounded-full border-[5px] border-gold" />
+                <span className="seat-tag t-kicker absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap bg-gold px-3 py-2 text-ink after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-x-8 after:border-t-8 after:border-x-transparent after:border-t-gold">
+                  Your seat?
+                </span>
+              </span>
             </div>
           </div>
           <figcaption className="t-caption flex flex-wrap items-center justify-between gap-2 border-t-4 border-gold px-5 py-3">

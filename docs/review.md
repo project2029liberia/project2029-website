@@ -56,7 +56,7 @@ Skip link, one `h1` per page, visible focus, native dialogs that trap and return
 | Headers | CSP, HSTS, nosniff, frame denial, referrer and permissions policies; no `X-Powered-By` |
 | Secrets | Webhook URL and token are server-only; `.env*` ignored by git |
 | Links | External links use `noopener noreferrer` |
-| Data | Nothing kept in browser storage; no analytics or advertising cookies |
+| Data | Nothing kept in browser storage; no analytics or advertising cookies from the site. The embedded Google Form is Google's and may set its own |
 
 Known limits:
 

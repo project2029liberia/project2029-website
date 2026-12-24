@@ -6,6 +6,9 @@ export const site = {
   nonPartisan: "Project 2029 does not endorse any candidate or party.",
 } as const;
 
+/** The team's public Google Form. Only the responder link belongs here, never the editor link. */
+export const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd-IkSv4h2JgFaQfgys4zb8HfiggGwsvCqCKRlKzS1RdCQnjA/viewform";
+
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Project 2029" },

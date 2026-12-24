@@ -10,13 +10,12 @@ export default function Privacy() {
       <h1 className="t-title text-navy">Privacy notice</h1>
       <p className="mt-4 inline-block border-2 border-stone px-3 py-1 text-sm font-semibold text-stone">Draft · needs legal review before launch</p>
       <div className="prose-civic mt-8">
-        <h2>What we collect</h2>
-        <p>Only what you type into the expression-of-interest form: your name, one way to contact you, your county, how you want to take part, your institution (if relevant) and an optional message.</p>
-        <p>This website sets no advertising or analytics cookies.</p>
-        <h2>Why</h2>
-        <p>To reply to you about taking part. We do not sell your details, and we do not use them for any candidate or party.</p>
-        <h2>While the form is a demonstration</h2>
-        <p>If the form says it is a demonstration, your answers are checked and then discarded. Nothing is saved or forwarded.</p>
+        <h2>The registration form</h2>
+        <p>The membership, volunteer and supporter form on the Get Involved page is a Google Form. It asks for your name, email address, phone and WhatsApp numbers, counties of origin and residence, occupation, how you want to take part, your skills and availability, and related consents.</p>
+        <p>Project 2029 uses your answers for registration, communication and organisational administration. Google processes them as the provider of the form, under its own privacy policy, and may set its own cookies when the form loads.</p>
+        <h2>This website</h2>
+        <p>This website sets no advertising or analytics cookies. We do not sell your details, and we do not use them for any candidate or party.</p>
+        <p>If a short note-of-interest form is shown and says it is a demonstration, your answers are checked and then discarded.</p>
         <h2>Videos and links</h2>
         <p>Videos load from YouTube&apos;s privacy-enhanced domain only after you press play. Source and share links take you to other websites with their own policies.</p>
         <h2>Your choices</h2>

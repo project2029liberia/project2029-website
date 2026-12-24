@@ -8,6 +8,10 @@ export const test = base.extend<{ problems: string[] }>({
       page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
       page.on("pageerror", (e) => problems.push(e.message));
       page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+      // Stand in for the embedded Google Form so tests do not depend on Google.
+      await page.route("https://docs.google.com/**", (route) =>
+        route.fulfill({ contentType: "text/html", body: '<!doctype html><html lang="en"><title>Form stand-in</title><body><h1>Form stand-in</h1></body></html>' }),
+      );
       await use(problems);
       expect(problems, "browser errors or failed requests").toEqual([]);
     },

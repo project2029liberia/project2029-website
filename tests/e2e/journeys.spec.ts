@@ -65,29 +65,14 @@ test("5: Home → Gallery & Video → filters and image viewer", async ({ page }
   await expect(opener).toBeFocused();
 });
 
-test("6: Home → Get Involved → validation → demo confirmation", async ({ page }, info) => {
-  await page.setExtraHTTPHeaders({ "x-forwarded-for": `journey-${info.project.name}-${info.retry}-${info.repeatEachIndex}-${Date.now()}` });
+test("6: Home → Get Involved → registration form", async ({ page }) => {
   await navigate(page, "Get Involved");
-  await expect(page.getByText("Demonstration form.")).toBeVisible();
-  const send = page.getByRole("button", { name: "Try the demo submission" });
-  await send.click();
-  await expect(page.getByRole("alert").filter({ hasText: "highlighted fields" })).toBeFocused();
-  await expect(page.getByText("Enter your name.")).toBeVisible();
-  await expect(page.getByLabel("Your name")).toHaveAttribute("aria-invalid", "true");
-
-  await page.getByText("Legislator or institution").click();
-  await page.getByLabel("Your name").fill("Test Person");
-  await page.getByLabel("Email or phone / WhatsApp").fill("test@example.org");
-  await page.getByLabel("County").selectOption("Bong");
-  await page.getByRole("checkbox").check();
-  await send.click();
-  await expect(page.getByText("Name your institution.")).toBeVisible();
-  await page.getByLabel("Institution", { exact: true }).fill("Test library");
-  await page.waitForTimeout(2100); // the server rejects forms filled faster than a person could
-  const response = page.waitForResponse("**/api/interest");
-  await send.click();
-  expect((await response).status()).toBe(200);
-  await expect(page.getByRole("heading", { name: "Demo complete." })).toBeVisible();
-  await expect(page.getByText("you are not registered")).toBeVisible();
-  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  await page.getByRole("link", { name: "Join the movement" }).click();
+  await expect(page).toHaveURL(/#register$/);
+  const frame = page.locator('iframe[title*="registration form"]');
+  await expect(frame).toHaveAttribute("src", /docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform\?embedded=true/);
+  await expect(frame.contentFrame().getByRole("heading")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open the form in a new tab/ })).toHaveAttribute("href", /viewform$/);
+  // The demonstration form must not sit beside the real one.
+  await expect(page.getByRole("button", { name: "Try the demo submission" })).toHaveCount(0);
 });
