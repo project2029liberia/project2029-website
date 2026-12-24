@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useId } from "react";
 import type { Illustration } from "@/content/illustrations";
 
 /** Every illustrated scene is captioned "Illustration", per the brand guardrails. */
@@ -20,21 +21,55 @@ export function Art({ art, sizes, priority, className = "", imgClassName = "", c
   );
 }
 
+/** A front-facing chair, 28 by 34 units. */
+function Chair() {
+  return (
+    <>
+      <path d="M5 8a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v11H5z" />
+      <rect y="14" width="4" height="13" rx="2" />
+      <rect x="24" y="14" width="4" height="13" rx="2" />
+      <rect x="2" y="21" width="24" height="7" rx="2.5" />
+      <rect x="4" y="27" width="3.5" height="7" rx="1" />
+      <rect x="20.5" y="27" width="3.5" height="7" rx="1" />
+    </>
+  );
+}
+
 /** 73 House seats, one lit. Figure sourced in content/facts.ts. */
 export function SeatField({ className = "" }: { className?: string }) {
+  const glow = useId();
+  const at = (i: number) => ({ x: (i % 11) * 40 + 6 + (i >= 66 ? 80 : 0), y: Math.floor(i / 11) * 45 + 6 });
+  const lit = 38;
+  const { x, y } = at(lit);
+  const cx = x + 14;
+  const cy = y + 17;
   return (
-    <svg viewBox="0 0 440 320" role="img" aria-label="Seventy-three seats, one of them highlighted in gold." className={className}>
-      {Array.from({ length: 73 }, (_, i) => {
-        const x = (i % 11) * 40 + 6 + (i >= 66 ? 80 : 0);
-        const y = Math.floor(i / 11) * 45 + 6;
-        const lit = i === 38;
-        return (
-          <g key={i} transform={`translate(${x} ${y})`} fill={lit ? "#f4b223" : "currentColor"} opacity={lit ? 1 : 0.38}>
-            <rect x="3" width="22" height="8" rx="4" />
-            <rect y="11" width="28" height="22" rx="6" />
+    <svg viewBox="0 0 440 320" role="img" aria-label="Seventy-three chairs. One is lit in gold and marked: Your seat?" className={className}>
+      <defs>
+        <radialGradient id={glow}>
+          <stop offset="0.25" stopColor="#f4b223" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#f4b223" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {Array.from({ length: 73 }, (_, i) =>
+        i === lit ? null : (
+          <g key={i} transform={`translate(${at(i).x} ${at(i).y})`} fill="currentColor" opacity="0.32">
+            <Chair />
           </g>
-        );
-      })}
+        ),
+      )}
+      <circle cx={cx} cy={cy} r="48" fill={`url(#${glow})`} />
+      <circle cx={cx} cy={cy} r="27" fill="none" stroke="#f4b223" strokeWidth="3" className="seat-pulse origin-center [transform-box:fill-box]" />
+      <circle cx={cx} cy={cy} r="27" fill="none" stroke="#f4b223" strokeWidth="3.5" />
+      <g transform={`translate(${cx - 17.5} ${cy - 21}) scale(1.25)`} fill="#f4b223">
+        <Chair />
+      </g>
+      <g className="seat-tag">
+        <path d={`M${cx - 64} ${cy - 63}h128v27h-57l-7 8-7-8h-57z`} fill="#f4b223" />
+        <text x={cx} y={cy - 44.5} textAnchor="middle" fill="#141414" fontSize="13.5" fontWeight="800" letterSpacing="1.5" style={{ fontFamily: "var(--font-archivo)" }}>
+          YOUR SEAT?
+        </text>
+      </g>
     </svg>
   );
 }
