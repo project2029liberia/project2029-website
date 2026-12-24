@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Art, SeatField } from "@/components/art";
+import { FactCards } from "@/components/fact-cards";
 import { Breadcrumbs, Lines } from "@/components/page-opening";
 import { SourceLine } from "@/components/source-line";
 import { facts } from "@/content/facts";
@@ -50,6 +51,14 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
         </div>
       </header>
 
+      {pillar.slug === "did-you-know" && (
+        <div className="grain">
+          <div className="wrap section pb-0!">
+            <FactCards facts={facts} />
+          </div>
+        </div>
+      )}
+
       <div className="wrap section grid gap-14 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           {pillar.explanation.map((p, n) => <p key={p} data-reveal="up" className={n === 0 ? "t-statement text-navy" : "t-lead"}>{p}</p>)}
@@ -63,20 +72,6 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
           <Link href="/get-involved" className="btn btn-red mt-7 w-full">Get Involved <ArrowRight aria-hidden="true" size={16} /></Link>
         </section>
       </div>
-
-      {pillar.slug === "did-you-know" && (
-        <section aria-label="Sourced figures" className="bg-white">
-          <ul className="wrap section grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map((f) => (
-              <li key={f.id} className="border-t-4 border-navy pt-4">
-                <p className="font-shout text-8xl leading-none text-red">{f.figure}</p>
-                <p className="t-subhead mt-3 text-navy">{f.label}</p>
-                <SourceLine source={f.source} locator={f.locator} className="mt-3 text-stone" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       <section aria-labelledby="resources-h" className="wrap pb-[clamp(4rem,9vw,8.5rem)]">
         <h2 id="resources-h" className="t-title text-navy">Read more</h2>
