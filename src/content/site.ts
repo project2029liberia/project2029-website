@@ -15,6 +15,11 @@ export const membershipFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd-Ik
  */
 export const youtubeChannelId: string = "";
 
+export const socialLinks = [
+  { name: "Facebook", handle: "Project 2029", href: "https://www.facebook.com/share/1CkPzF6xfC/" },
+  { name: "Instagram", handle: "@project2029_lib", href: "https://www.instagram.com/project2029_lib" },
+] as const;
+
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Project 2029" },

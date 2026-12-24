@@ -13,6 +13,7 @@ import { illustrations } from "@/content/illustrations";
 import { site } from "@/content/site";
 import { visibleStories } from "@/content/stories";
 import { pageMeta } from "@/lib/seo";
+import { SocialDock } from "@/components/social-dock";
 import { VideoDock } from "@/components/video-dock";
 
 export const metadata: Metadata = { ...pageMeta("Who gets a seat?", site.description, "/"), title: { absolute: "Project 2029 · Who gets a seat?" } };
@@ -51,7 +52,7 @@ function Hero() {
               </span>
             </div>
           </div>
-          <figcaption className="t-caption flex flex-wrap items-center justify-between gap-2 border-t-4 border-gold px-5 py-3">
+          <figcaption className="t-caption flex flex-wrap items-center justify-between gap-2 border-t-4 border-gold px-5 py-3 sm:pr-48">
             <span className="font-bold uppercase tracking-widest">Illustration</span>
             <span>One seat at the table, still empty. Whose is it?</span>
           </figcaption>
@@ -69,6 +70,7 @@ export default function Home() {
     <>
       <Hero />
       <VideoDock />
+      <SocialDock />
 
       <section id="the-idea" aria-labelledby="idea-heading" className="on-dark bg-navy text-parchment">
         <div className="wrap section">
