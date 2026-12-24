@@ -10,8 +10,8 @@ import { allStories, visibleStories } from "@/content/stories";
 const unique = (list: string[]) => new Set(list).size === list.length;
 
 describe("content integrity", () => {
-  it("has seven pillars with unique addresses and real relations", () => {
-    expect(pillars).toHaveLength(7);
+  it("has five pillars with unique addresses and real relations", () => {
+    expect(pillars).toHaveLength(5);
     expect(unique(pillars.map((p) => p.slug))).toBe(true);
     const slugs = pillars.map((p) => p.slug);
     for (const p of pillars) for (const r of p.related) expect(slugs).toContain(r);

@@ -1,7 +1,7 @@
 export const site = {
   name: "Project 2029",
-  signOff: "Our seat. Our future.",
-  description: "Project 2029 is a youth-led movement building a pipeline of young Liberians ready for legislative leadership.",
+  signOff: "Our future. Our voices. Our seat at the table.",
+  description: "Project 2029 is a youth-led legislative leadership movement committed to advancing a new generation of leadership, meaningful youth representation, and democratic accountability in Liberia.",
   attribution: "A flagship initiative of the Youth Legislative Leadership and Accountability Initiative (YOLLAI).",
   nonPartisan: "Project 2029 does not endorse any candidate or party.",
 } as const;

@@ -11,10 +11,10 @@ test("1: Home → About → Our Pillars", async ({ page }) => {
 });
 
 test("2: Home → individual pillar → back", async ({ page }) => {
-  await page.getByRole("main").locator('a[href="/pillars/politics-is-personal"]').first().click();
-  await expect(page).toHaveURL("/pillars/politics-is-personal");
-  await expect(page.locator("h1")).toContainText(/politics is personal/i);
-  await page.getByRole("link", { name: "All seven pillars" }).click();
+  await page.getByRole("main").locator('a[href="/pillars/prepare"]').first().click();
+  await expect(page).toHaveURL("/pillars/prepare");
+  await expect(page.locator("h1")).toContainText(/prepare/i);
+  await page.getByRole("link", { name: "All five pillars" }).click();
   await expect(page).toHaveURL("/pillars");
 });
 

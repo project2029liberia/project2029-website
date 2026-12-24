@@ -44,7 +44,7 @@ test("every internal link and download resolves", async ({ page, request, isMobi
 });
 
 test("sitemap, robots, social image and security headers", async ({ request }) => {
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("/pillars/invest-in-us");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/pillars/prepare");
   expect((await request.get("/robots.txt")).status()).toBe(200);
   expect((await request.get("/opengraph-image")).headers()["content-type"]).toContain("image/png");
   const headers = (await request.get("/")).headers();
@@ -59,4 +59,11 @@ test("unknown addresses show the 404 page", async ({ request, page, problems }) 
   await page.goto("/nope");
   await expect(page.locator("h1")).toBeVisible();
   problems.length = 0; // the 404 itself is expected
+});
+
+test("old pillar addresses still lead somewhere", async ({ page }) => {
+  await page.goto("/pillars/did-you-know");
+  await expect(page).toHaveURL("/did-you-know");
+  await page.goto("/pillars/invest-in-us");
+  await expect(page).toHaveURL("/pillars");
 });

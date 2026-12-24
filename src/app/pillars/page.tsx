@@ -2,20 +2,17 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SeatField } from "@/components/art";
 import { Lines } from "@/components/page-opening";
 import { illustrations } from "@/content/illustrations";
 import { pillars, type Pillar, toneClass } from "@/content/pillars";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta("Our Pillars", "The seven ideas behind Project 2029: from a seat at the table to joining, registering and showing up.", "/pillars");
+export const metadata: Metadata = pageMeta("Our Pillars", "The five strategic pillars of Project 2029: Identify, Vet, Prepare, Elect and Account.", "/pillars");
 
 /** Each row has its own proportion so the page reads as chapters, not a card grid. */
-const spans = ["lg:col-span-12", "lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
+const spans = ["lg:col-span-12", "lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5"];
 
 function Visual({ p, wide }: { p: Pillar; wide: boolean }) {
-  if (p.art === "figure") return <p aria-hidden="true" className="t-number self-end text-gold">73</p>;
-  if (p.art === "seats") return <SeatField className="w-full" />;
   const art = illustrations[p.art];
   return (
     <figure>
@@ -33,9 +30,9 @@ export default function Pillars() {
         <div className="wrap grid items-end gap-10 py-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="t-kicker text-red">Our Pillars</p>
-            <h1 className="t-display mt-5 text-navy"><Lines lines={["Seven ideas.", "One pipeline."]} /></h1>
+            <h1 className="t-display mt-5 text-navy"><Lines lines={["Five pillars.", "One pipeline."]} /></h1>
           </div>
-          <p className="t-lead rise lg:col-span-4" style={{ "--d": "0.25s" } as React.CSSProperties}>From noticing who is missing to showing up yourself. Read them in order or start with the one that stings.</p>
+          <p className="t-lead rise lg:col-span-4" style={{ "--d": "0.25s" } as React.CSSProperties}>Identify. Vet. Prepare. Elect. Account. This is how the movement does its work.</p>
         </div>
       </header>
 
@@ -57,6 +54,8 @@ export default function Pillars() {
           );
         })}
       </ol>
+
+      <p className="wrap py-12"><Link href="/did-you-know" className="link-arrow text-navy">Did you know? Facts that make the case <ArrowRight aria-hidden="true" size={16} /></Link></p>
     </>
   );
 }

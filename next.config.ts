@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
     // Thumbnails are fetched by our server, so visitors do not contact YouTube until they press play.
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
+  async redirects() {
+    // Addresses from the earlier seven-pillar structure.
+    const moved = [
+      ["did-you-know", "/did-you-know"], ["seat-at-the-table", "/pillars/identify"], ["invest-in-us", "/pillars"],
+      ["politics-is-personal", "/pillars"], ["youth-voices-matter", "/pillars"], ["its-in-your-hands", "/pillars"], ["join-register-show-up", "/pillars"],
+    ];
+    return moved.map(([slug, destination]) => ({ source: `/pillars/${slug}`, destination: destination!, permanent: false }));
+  },
   async headers() {
     return [
       {

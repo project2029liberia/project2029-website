@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Project 2029: Who gets a seat? Our seat. Our future.";
+export const alt = "Project 2029: Who gets a seat? Our future. Our voices. Our seat at the table.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +18,7 @@ export default async function OpenGraphImage() {
           <div style={{ display: "flex", flexDirection: "column", color: "#0b2259", fontSize: 168, lineHeight: 1, textTransform: "uppercase" }}>
             <span>Who gets</span>
             <span>a seat?</span>
-            <span style={{ fontSize: 40, color: "#bf1230", marginTop: 32 }}>Our seat. Our future.</span>
+            <span style={{ fontSize: 30, color: "#bf1230", marginTop: 32 }}>Our future. Our voices. Our seat at the table.</span>
           </div>
           <img alt="" src={`data:image/svg+xml;base64,${logo}`} width={300} height={303} />
         </div>
