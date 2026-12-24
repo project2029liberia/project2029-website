@@ -38,7 +38,7 @@ Tested in Chromium only. Safari, Firefox, real phones and screen readers have no
 | Mobile, 9 pages | 93–100 | 100 | 100 | 69 | 0.8–3.1 s | 0 |
 
 - **SEO 69** is the intentional pre-launch `noindex`. Re-run after setting `NEXT_PUBLIC_SITE_LAUNCHED=true`.
-- **Mobile LCP** is over the 2.5 s target in simulation on `/pillars/politics-is-personal` (3.1 s) and marginally on `/pillars` (2.6 s). With applied (DevTools) throttling, the former measured 1.8 s. Measure field data after launch.
+- **Mobile LCP** is over the 2.5 s target in simulation on `/pillars/politics-is-personal` (3.1 s) and on `/pillars` (2.6–2.9 s across runs). With applied (DevTools) throttling, the former measured 1.8 s. Measure field data after launch.
 - INP needs real-user data. Total blocking time was 90 ms or less.
 
 ## Accessibility
