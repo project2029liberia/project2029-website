@@ -10,6 +10,7 @@ test("social box expands to the team's accounts and collapses", async ({ page })
   await follow.click();
   await expect(dock.getByRole("link", { name: /Facebook/ })).toHaveAttribute("href", "https://www.facebook.com/share/1CkPzF6xfC/");
   await expect(dock.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/project2029_lib");
+  await expect(dock.getByRole("link", { name: /YouTube/ })).toHaveAttribute("href", "https://www.youtube.com/@Project2029Liberia");
   expect((await new AxeBuilder({ page }).include("aside[aria-label='Social media']").analyze()).violations).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(follow).toBeFocused();

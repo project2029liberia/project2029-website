@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { uploadsPlaylistId, type ChannelVideo } from "@/lib/youtube";
 import { Logo, Stripes } from "./brand";
 
-interface Feed { channelId: string | null; videos: ChannelVideo[] }
+interface Feed { channelId: string | null; videos: ChannelVideo[]; unavailable?: boolean }
 
 // Wide enough for the open player to sit in the margin beside the page content.
 const ROOMY = "(min-width: 115rem) and (min-height: 44rem)";
@@ -35,7 +35,7 @@ export function VideoDock() {
   }, []);
 
   // Opens by itself only when there is something to watch and room for it.
-  const open = choice ?? (roomy && !!feed?.channelId);
+  const open = choice ?? (roomy && !!feed?.videos.length);
 
   useEffect(() => {
     if (!moveFocus.current) return;
@@ -54,7 +54,7 @@ export function VideoDock() {
   const current = videos[selected];
   const embed = current
     ? `https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&rel=0`
-    : channelId && `https://www.youtube-nocookie.com/embed/videoseries?list=${uploadsPlaylistId(channelId)}&autoplay=1&rel=0`;
+    : feed.unavailable && channelId && `https://www.youtube-nocookie.com/embed/videoseries?list=${uploadsPlaylistId(channelId)}&autoplay=1&rel=0`;
 
   return (
     <aside aria-label="Latest videos" className="no-print fixed bottom-3 left-3 z-30" onKeyDown={(e) => e.key === "Escape" && open && toggle(false)}>

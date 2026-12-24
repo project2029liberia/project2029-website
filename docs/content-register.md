@@ -58,7 +58,7 @@ The Constitution text is the 1986 version with amendments as published by the so
 
 ## Still to be supplied (not invented)
 
-Youth stories, photographs with consent records, videos, publications, contact details. Facebook and Instagram links were supplied by the team.
+Youth stories, photographs with consent records, videos, publications, contact details. Facebook, Instagram and YouTube links were supplied by the team.
 
 ## Removed from the Stitch export
 

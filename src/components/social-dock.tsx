@@ -7,6 +7,7 @@ import { Logo, Stripes } from "./brand";
 
 const icons: Record<(typeof socialLinks)[number]["name"], React.ReactNode> = {
   Facebook: <path fill="currentColor" d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-.9.4-1.8 1.9-1.8h1.4V4a17 17 0 0 0-2.5-.2c-2.6 0-4.2 1.6-4.2 4.4v2.5H7.3V14h2.8v8z" />,
+  YouTube: <path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1.1 8.9 1.1 12 1.1 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.2V8.8l5.6 3.2z" />,
   Instagram: (
     <g fill="none" stroke="currentColor" strokeWidth="2">
       <rect x="3" y="3" width="18" height="18" rx="5" />

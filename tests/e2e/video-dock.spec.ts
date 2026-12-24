@@ -53,6 +53,8 @@ test("video player opens by itself only on wide screens", async ({ page, isMobil
 });
 
 test("video player says so when there is nothing to show", async ({ page }) => {
+  // A connected channel with no uploads yet must not show a broken player.
+  await page.route("**/api/videos", (r) => r.fulfill({ json: { channelId: feed.channelId, videos: [] } }));
   await page.goto("/");
   const dock = page.getByRole("complementary", { name: "Latest videos" });
   await dock.getByRole("button", { name: "Watch" }).click();
