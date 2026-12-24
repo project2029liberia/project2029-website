@@ -13,8 +13,6 @@ import { illustrations } from "@/content/illustrations";
 import { site } from "@/content/site";
 import { visibleStories } from "@/content/stories";
 import { pageMeta } from "@/lib/seo";
-import { SocialDock } from "@/components/social-dock";
-import { VideoDock } from "@/components/video-dock";
 
 export const metadata: Metadata = { ...pageMeta("Who gets a seat?", site.description, "/"), title: { absolute: "Project 2029 · Who gets a seat?" } };
 
@@ -69,8 +67,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <VideoDock />
-      <SocialDock />
 
       <section id="the-idea" aria-labelledby="idea-heading" className="on-dark bg-navy text-parchment">
         <div className="wrap section">

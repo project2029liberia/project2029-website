@@ -5,7 +5,7 @@ import { Logo, Stripes } from "./brand";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-navy text-parchment">
+    <footer className="on-dark bg-navy text-parchment pb-16">
       <Stripes className="h-11" />
       <div className="wrap py-16">
         <p className="t-display">Our seat. <span className="text-gold">Our future.</span></p>
