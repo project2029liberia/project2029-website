@@ -1,0 +1,17 @@
+export const site = {
+  name: "Project 2029",
+  signOff: "Our seat. Our future.",
+  description: "Project 2029 is a youth-led movement building a pipeline of young Liberians ready for legislative leadership.",
+  attribution: "A flagship initiative of the Youth Legislative Leadership and Accountability Initiative (YOLLAI).",
+  nonPartisan: "Project 2029 does not endorse any candidate or party.",
+} as const;
+
+export const navigation = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Project 2029" },
+  { href: "/pillars", label: "Our Pillars" },
+  { href: "/youth-voices", label: "Youth Voices" },
+  { href: "/resources", label: "Resources" },
+  { href: "/gallery-video", label: "Gallery & Video" },
+  { href: "/get-involved", label: "Get Involved" },
+] as const;

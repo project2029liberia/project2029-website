@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { navigation, site } from "@/content/site";
+import { CONTACT_EMAIL } from "@/lib/env";
+import { Logo, Stripes } from "./brand";
+
+export function Footer() {
+  return (
+    <footer className="on-dark bg-navy text-parchment">
+      <Stripes className="h-11" />
+      <div className="wrap py-16">
+        <p className="t-display">Our seat. <span className="text-gold">Our future.</span></p>
+        <div className="mt-14 grid gap-12 border-t border-parchment/30 pt-12 md:grid-cols-12">
+          <div className="md:col-span-3">
+            <Logo variant="stacked-dark" className="h-auto w-32" />
+          </div>
+          <nav aria-label="Footer" className="md:col-span-5">
+            <h2 className="t-kicker text-gold">Explore</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-x-8 min-[420px]:grid-cols-2">
+              {[...navigation, { href: "/privacy", label: "Privacy" }].map((item) => (
+                <li key={item.href}><Link href={item.href} className="inline-flex min-h-11 items-center hover:text-gold hover:underline">{item.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="space-y-4 md:col-span-4">
+            <p className="font-semibold">{site.attribution}</p>
+            <p>Project 2029 is non-partisan. {site.nonPartisan.replace("Project 2029", "It")}</p>
+            {CONTACT_EMAIL && <p><a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
