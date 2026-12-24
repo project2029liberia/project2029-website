@@ -69,6 +69,10 @@ Each item has a `status`: `placeholder` (hidden unless drafts are on), `sourced`
 - **Video:** add its YouTube id to `allVideos` in the same file. It loads from `youtube-nocookie.com` only after the visitor presses play.
 - **Figure:** add it to `src/content/facts.ts` with a source in `sources.ts`, and record it in the content register.
 
+## Video player
+
+The home page has a collapsible player for recent uploads. Set `youtubeChannelId` in `src/content/site.ts` (or the `YOUTUBE_CHANNEL_ID` variable) to the channel id, which starts with `UC`. It refreshes hourly from the channel's public feed and needs no API key. Until then it says no videos are published.
+
 ## Forms
 
 Registrations go through the team's Google Form, embedded on `/get-involved`. Its public link is `membershipFormUrl` in `src/content/site.ts`; responses are managed in Google Forms.

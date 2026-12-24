@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
 
+const MARK = [102, 50];
+
 /** Official artwork extracted from the brand guidelines. Never restyle or animate it. */
-export function Logo({ variant, className }: { variant: "horizontal-light" | "horizontal-dark" | "stacked-light" | "stacked-dark"; className?: string }) {
-  const [w, h] = variant.startsWith("horizontal") ? [364, 88] : [364, 367];
+export function Logo({ variant, className }: { variant: "horizontal-light" | "horizontal-dark" | "stacked-light" | "stacked-dark" | "mark-dark"; className?: string }) {
+  const [w, h] = variant.startsWith("horizontal") ? [364, 88] : variant.startsWith("mark") ? MARK : [364, 367];
   // Reversed logos only appear in the footer and the closed menu, so they can wait.
   // eslint-disable-next-line @next/next/no-img-element -- local SVG needs no optimisation
   return <img loading={variant.endsWith("dark") ? "lazy" : undefined} src={`/brand/project2029-${variant}.svg`} alt="Project 2029" width={w} height={h} className={className} />;
