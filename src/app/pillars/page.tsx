@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SeatField } from "@/components/art";
 import { Lines } from "@/components/page-opening";
+import { strategicPillars } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
 import { pillars, type Pillar, toneClass } from "@/content/pillars";
 import { pageMeta } from "@/lib/seo";
@@ -57,6 +58,29 @@ export default function Pillars() {
           );
         })}
       </ol>
+
+      <section aria-labelledby="strategy-h" className="bg-white">
+        <div className="wrap section">
+          <p className="t-kicker text-red">Strategic pillars</p>
+          <h2 id="strategy-h" data-reveal="up" className="t-title mt-4 text-navy">Identify. Vet. Prepare. Elect. Account.</h2>
+          <p data-reveal="up" className="t-lead mt-5 max-w-2xl">How the movement does its work.</p>
+          <ol className="mt-12">
+            {strategicPillars.map((s, i) => (
+              <li key={s.name} data-reveal="up" className="grid gap-4 border-t-2 border-navy py-10 lg:grid-cols-12">
+                <span aria-hidden="true" className="font-shout text-6xl text-red lg:col-span-1">0{i + 1}</span>
+                <div className="lg:col-span-4">
+                  <h3 className="t-title text-navy">{s.name}</h3>
+                  <p className="t-subhead mt-3 text-navy">{s.aim}</p>
+                </div>
+                <div className="space-y-4 lg:col-span-6 lg:col-start-7">
+                  <p className="t-lead">{s.detail}</p>
+                  <p><span className="font-bold">Key activities: </span>{s.activities}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
     </>
   );
 }

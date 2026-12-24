@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { InterestForm } from "@/components/interest-form";
 import { MembershipForm } from "@/components/membership-form";
 import { Lines } from "@/components/page-opening";
+import { introduction, rallyingLine } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
 import { SHOW_DRAFTS } from "@/lib/env";
 import { pageMeta } from "@/lib/seo";
@@ -46,6 +47,8 @@ export default async function GetInvolved() {
       <section id="register" aria-labelledby="register-h" className="grain">
         <div className="wrap section max-w-5xl">
           <h2 id="register-h" className="t-display mb-8 text-navy">Register with us.</h2>
+          <p className="t-lead">{introduction}</p>
+          <p className="t-statement mb-10 mt-6 text-navy">{rallyingLine}</p>
           <MembershipForm />
         </div>
       </section>

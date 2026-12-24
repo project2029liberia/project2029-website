@@ -5,6 +5,7 @@ import { Art } from "@/components/art";
 import { Logo, Marker, Star } from "@/components/brand";
 import { Lines } from "@/components/page-opening";
 import { SectionNav } from "@/components/section-nav";
+import { commitments, coreValues, positioning, rallyingLine, statements, yollaiRole } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -12,7 +13,9 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta("About Project 2029", "Who we are, why we exist, how we relate to YOLLAI and why we stay non-partisan.", "/about");
 
 const sections = [
-  { id: "purpose", label: "Purpose" },
+  { id: "purpose", label: "Why" },
+  { id: "mission", label: "Mission" },
+  { id: "values", label: "Values" },
   { id: "handover", label: "The handover" },
   { id: "yollai", label: "YOLLAI" },
   { id: "everyone", label: "Who it is for" },
@@ -28,6 +31,7 @@ export default function About() {
           <h1 className="t-shout mt-6 text-navy"><Lines lines={["Who", "we are."]} /></h1>
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
             <p className="t-statement rise lg:col-span-8 lg:col-start-5" style={{ "--d": "0.25s" } as React.CSSProperties}>{site.description}</p>
+            <p className="t-lead lg:col-span-8 lg:col-start-5">{positioning}</p>
           </div>
         </div>
       </header>
@@ -39,6 +43,35 @@ export default function About() {
           <p className="t-lead">Legislative leadership is work: reading bills, weighing budgets, listening to a district and answering to it.</p>
           <p>Project 2029 exists to help young Liberians get ready for that work, and to make the case that they should be considered for it. We build civic knowledge, connect generations and speak to institutions about open, fair processes.</p>
           <p>We talk about policies and institutions, never about individual officials.</p>
+        </div>
+      </section>
+
+      <section id="mission" aria-labelledby="mission-h" className="bg-parchment">
+        <div className="wrap section">
+          <h2 id="mission-h" data-reveal="up" className="t-title text-navy">Mission, vision and purpose</h2>
+          <dl className="mt-12 grid gap-10 lg:grid-cols-3">
+            {statements.map(([term, text]) => (
+              <div key={term} data-reveal="up" className="border-t-4 border-navy pt-5">
+                <dt className="t-kicker text-red">{term}</dt>
+                <dd className="t-lead mt-4">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p data-reveal="up" className="t-statement mt-14 text-navy">{rallyingLine}</p>
+        </div>
+      </section>
+
+      <section id="values" aria-labelledby="values-h" className="bg-white">
+        <div className="wrap section">
+          <h2 id="values-h" data-reveal="up" className="t-title text-navy">Our core values</h2>
+          <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {coreValues.map(([name, text]) => (
+              <li key={name} data-reveal="up" className="border-t-2 border-navy pt-5">
+                <h3 className="t-subhead flex items-center gap-3 text-navy"><Star className="size-5 flex-none text-red" />{name}</h3>
+                <p className="mt-3">{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -67,7 +100,8 @@ export default function About() {
           <h2 id="yollai-h" data-reveal="up" className="t-title lg:col-span-4">Where we come from</h2>
           <div className="lg:col-span-8">
             <p data-reveal="up" className="t-statement">{site.attribution}</p>
-            <p data-reveal="up" className="mt-6 max-w-2xl">Project 2029 carries its own name and identity so that young people can recognise and join it. It is an initiative of YOLLAI, not a separately registered body.</p>
+            <p data-reveal="up" className="mt-6 max-w-2xl">Project 2029 carries its own name and identity so that young people can recognise and join it.</p>
+            {yollaiRole.map((p) => <p key={p} data-reveal="up" className="mt-4 max-w-2xl">{p}</p>)}
           </div>
         </div>
       </section>
@@ -99,6 +133,15 @@ export default function About() {
                 <li key={t} className="flex gap-3 border-t border-white/40 py-4"><X aria-hidden="true" className="mt-0.5 flex-none" />{t}</li>
               ))}
             </ul>
+            <h3 className="t-subhead mt-10">Our proposed public commitments</h3>
+            <dl className="mt-4">
+              {commitments.map(([name, text]) => (
+                <div key={name} className="border-t border-white/40 py-3">
+                  <dt className="inline font-bold">{name}: </dt>
+                  <dd className="inline">{text}</dd>
+                </div>
+              ))}
+            </dl>
             <Link href="/pillars" className="btn btn-parchment mt-8">Explore our pillars <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
         </div>

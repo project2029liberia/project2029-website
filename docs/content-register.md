@@ -53,6 +53,10 @@ The Constitution text is the 1986 version with amendments as published by the so
 7. Who can read the Google Form responses and how long they are kept.
 8. A way for readers to report a wrong figure. The "Did You Know?" page invites this, and no channel exists yet.
 9. The illustrations. Two were cropped from the Stitch export; six were generated with an AI image model for this build. All are captioned "Illustration" and show no real person.
+10. The "Public Identity & Positioning Framework" is a working draft: confirm its wording before launch. Its mission, vision, purpose, values, proposed commitments and YOLLAI wording are on the About page, its five strategic pillars on the Pillars page, and its introduction on Get Involved.
+11. Its five strategic pillars (Identify, Vet, Prepare, Elect, Account) differ from the Google Form's (Organize, not Vet) and sit beside the website's seven.
+12. It offers "Our future. Our voices. Our seat at the table." alongside the sign-off in item 1.
+13. Confirm YOLLAI's registration status before describing it as a registered organisation.
 10. Official logo files. The SVGs in `public/brand` were extracted from the vector artwork in the Brand Guidelines PDF; replace them with the master files.
 11. The domain name, and whether YOLLAI approves the public launch.
 
