@@ -102,3 +102,21 @@ test("statement card goes to the device share sheet where there is one", async (
   await page.getByRole("button", { name: "Share card" }).click();
   expect(await page.evaluate(() => (window as unknown as { shared: string[] }).shared)).toEqual(["image/png"]);
 });
+
+test("fuel gauge needle sweeps from green to red", async ({ page }) => {
+  await page.goto("/");
+  const needle = page.locator(".gauge-needle");
+  const lean = () => needle.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).b);
+  expect(await lean()).toBeLessThan(0);
+  await needle.scrollIntoViewIfNeeded();
+  await expect.poll(lean, { timeout: 8000 }).toBeGreaterThan(0.7);
+
+  // Hovering the picture makes it loop: red, back to green, red again. Leaving stops the loop.
+  const animation = () => needle.evaluate((el) => getComputedStyle(el).animationName);
+  await page.locator('svg[data-reveal="gauge"]').locator("..").hover();
+  expect(await animation()).toBe("gauge-loop");
+  await expect.poll(lean, { intervals: [100], timeout: 8000 }).toBeLessThan(-0.5);
+  await expect.poll(lean, { intervals: [100], timeout: 8000 }).toBeGreaterThan(0.5);
+  await page.mouse.move(0, 0);
+  expect(await animation()).toBe("gauge");
+});
