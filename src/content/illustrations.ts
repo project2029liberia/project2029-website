@@ -22,7 +22,7 @@ export const illustrations = {
   conversation: { id: "conversation", src: conversation, alt: "Three young people in conversation against a red background, one holding a radio handset, another a small device.", caption: "Young people talking it through" },
   raisedHands: { id: "raised-hands", src: raisedHands, alt: "Seven raised hands of different heights in deep navy.", caption: "Many hands" },
   raisedHand: { id: "raised-hand", src: raisedHand, alt: "Silhouette of a young person raising one hand high in front of a single large star on red.", caption: "Show up" },
-  handover: { id: "handover-sunrise", src: handover, alt: "An elder's hand rests on a shoulder as the sun rises over the sea between palm trees.", caption: "Carried forward, across generations" },
+  handover: { id: "handover-sunrise", src: handover, alt: "On a running track by the sea, a grey-haired runner passes a baton marked with a star to a young runner already sprinting ahead, as the sun rises between palm trees.", caption: "Carried forward, across generations" },
   studyCircle: { id: "study-circle", src: studyCircle, alt: "Several pairs of hands studying open notebooks around a wooden table, with pencils and a magnifying glass.", caption: "Read it together" },
 } satisfies Record<string, Illustration>;
 
