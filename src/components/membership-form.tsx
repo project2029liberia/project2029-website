@@ -19,7 +19,7 @@ export function MembershipForm() {
       <div className="mt-8 border-4 border-navy bg-parchment">
         <div className="on-dark flex flex-wrap items-center justify-between gap-x-8 gap-y-4 bg-navy px-6 py-6 text-parchment md:px-8">
           <Logo variant="horizontal-dark" className="h-auto w-44 flex-none" />
-          <p className="t-kicker text-gold">Membership, volunteer or supporter</p>
+          <p className="t-kicker text-gold">Membership · Volunteer · Supporter</p>
         </div>
         <Stripes animate="none" className="h-6" />
         <div className="p-2 md:p-6">

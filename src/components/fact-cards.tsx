@@ -28,7 +28,7 @@ export function FactCards({ facts }: { facts: Fact[] }) {
   };
 
   return (
-    <div role="group" aria-roledescription="carousel" aria-label="Did you know? cards" className="mx-auto w-full max-w-[25rem]"
+    <div role="group" aria-roledescription="carousel" aria-label="Did you know? cards" className="mx-auto w-full max-w-xs lg:mx-0"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
@@ -40,7 +40,7 @@ export function FactCards({ facts }: { facts: Fact[] }) {
           const isTop = depth === 0;
           return (
             <li key={f.id} aria-hidden={isTop ? undefined : true} inert={!isTop}
-              className={`col-start-1 row-start-1 flex select-none flex-col border-4 border-parchment ${tones[i % tones.length]} ${isTop ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""} ${isTop && drag ? "" : "motion-safe:transition-transform motion-safe:duration-300"}`}
+              className={`col-start-1 row-start-1 flex select-none flex-col border-4 border-parchment shadow-xl ${tones[i % tones.length]} ${isTop ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""} ${isTop && drag ? "" : "motion-safe:transition-transform motion-safe:duration-300"}`}
               style={{
                 zIndex: facts.length - depth,
                 transform: isTop && drag ? `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 20}deg)` : pile[Math.min(depth, pile.length - 1)],
@@ -72,7 +72,7 @@ export function FactCards({ facts }: { facts: Fact[] }) {
               </div>
               <Stripes animate="none" className="h-3" />
               <div className={`flex flex-1 flex-col p-5 ${i % tones.length === 3 ? "" : "on-dark"}`}>
-                <p className="font-shout text-[9.5rem] leading-none">{f.figure}</p>
+                <p className="font-shout text-8xl leading-none">{f.figure}</p>
                 <p className="t-subhead mt-3">{f.label}</p>
                 <p className="mb-5 mt-2">{f.detail}</p>
                 <SourceLine source={f.source} locator={f.locator} className="mt-auto" />
@@ -81,12 +81,12 @@ export function FactCards({ facts }: { facts: Fact[] }) {
           );
         })}
       </ul>
-      <div className="flex items-center justify-between gap-4 px-5">
-        <button type="button" onClick={() => step(-1)} className="flex size-12 items-center justify-center border-[3px] border-current hover:border-gold">
+      <div className="flex items-center justify-between gap-4 px-5 text-navy">
+        <button type="button" onClick={() => step(-1)} className="flex size-12 items-center justify-center border-2 border-navy hover:bg-navy hover:text-parchment">
           <ArrowLeft aria-hidden="true" /><span className="sr-only">Previous fact</span>
         </button>
         <p className="t-kicker">{top + 1} of {facts.length}</p>
-        <button type="button" onClick={() => step(1)} className="flex size-12 items-center justify-center border-[3px] border-current hover:border-gold">
+        <button type="button" onClick={() => step(1)} className="flex size-12 items-center justify-center border-2 border-navy hover:bg-navy hover:text-parchment">
           <ArrowRight aria-hidden="true" /><span className="sr-only">Next fact</span>
         </button>
       </div>

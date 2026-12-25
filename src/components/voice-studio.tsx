@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { storyCategories } from "@/content/stories";
 import { counties } from "@/lib/interest";
 import { drawShareCard } from "@/lib/share-card";
-import { Logo } from "./brand";
 
 /** A drafting tool only: nothing typed here is sent to us or stored. The card is drawn on the device. */
 export function VoiceStudio() {
@@ -68,8 +67,8 @@ export function VoiceStudio() {
   }
 
   return (
-    <div className="grid items-center gap-x-[clamp(2rem,6vw,5.5rem)] gap-y-14 lg:grid-cols-2">
-      <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); copy(); }}>
+    <div className="grid gap-10 lg:grid-cols-2">
+      <form className="space-y-5 bg-white p-6 text-ink on-light md:p-8" onSubmit={(e) => { e.preventDefault(); copy(); }}>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block font-semibold">County
             <select className="field mt-1" value={county} onChange={(e) => setCounty(e.target.value)}>{counties.map((c) => <option key={c}>{c}</option>)}</select>
@@ -87,25 +86,21 @@ export function VoiceStudio() {
             {status.startsWith("Copied") ? <Check aria-hidden="true" size={18} /> : <Copy aria-hidden="true" size={18} />} Copy my statement
           </button>
           {canShare && (
-            <button type="button" className="btn text-navy" onClick={share}>
+            <button type="button" className="btn btn-line text-navy" onClick={share}>
               <Share2 aria-hidden="true" size={18} /> Share card
             </button>
           )}
-          <button type="button" className="btn text-navy" onClick={download} disabled={!file}>
+          <button type="button" className="btn btn-line text-navy" onClick={download} disabled={!file}>
             <Download aria-hidden="true" size={18} /> Download card
           </button>
         </div>
         {current && !file && <p className="t-caption">The card image could not be made in this browser. You can still copy your words.</p>}
         <p role="status" className="t-caption min-h-5">{status}</p>
       </form>
-      <figure>
-        {/* A placard, ready to carry. */}
-        <div className="on-dark flex min-h-[28rem] -rotate-2 flex-col gap-5 bg-red p-[clamp(1.5rem,3vw,2.25rem)] text-white">
-          <blockquote className="break-words font-shout text-[clamp(1.9rem,3.6vw,3.4rem)] uppercase leading-[1.08]">{text.trim() ? `“${text.trim()}”` : "Your words will appear here."}</blockquote>
-          <p className="mt-auto font-bold">{county}, {topic}</p>
-          <div className="bg-navy px-5 py-4"><Logo variant="horizontal-dark" className="h-auto w-44" /></div>
-        </div>
-        <figcaption className="t-caption mt-9 text-stone">Your own preview. It is not sent to us and has not been published.</figcaption>
+      <figure className="flex flex-col justify-between border-4 border-gold bg-parchment p-8 text-navy">
+        <p className="t-kicker">{county} · {topic}</p>
+        <blockquote className="t-statement my-8 break-words">{text.trim() ? `“${text.trim()}”` : "Your words will appear here."}</blockquote>
+        <figcaption className="t-caption text-stone">Your own preview. It is not sent to us and has not been published.</figcaption>
       </figure>
     </div>
   );

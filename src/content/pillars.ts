@@ -64,13 +64,3 @@ export const toneClass: Record<PillarTone, string> = {
   navy: "bg-navy text-parchment on-dark",
   parchment: "bg-parchment text-navy",
 };
-
-/** The formation the seventy-three chairs take for each pillar, and what it shows. */
-export const pillarChairs = {
-  identify: { form: "crowd", label: "Seventy-three chairs facing every way, like a crowd. One is gold and marked: Your seat?" },
-  vet: { form: "queue", label: "Seventy-three chairs in one winding queue. The gold chair is at the end of the line." },
-  prepare: { form: "rows", label: "Rows of chairs, like a classroom, facing one gold chair at the front." },
-  elect: { form: "tick", label: "Chairs arranged as a tick, like a mark on a ballot. The gold chair is at its tip." },
-  account: { form: "circle", label: "Three rings of chairs around one gold chair in the middle." },
-} as const;
-export const chairsFor = (p: Pillar) => pillarChairs[p.slug as keyof typeof pillarChairs];

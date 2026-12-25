@@ -11,7 +11,7 @@ export function SourceLine({ source, locator, className = "" }: { source: Source
         <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
           {s.publisher}, {s.year}<span className="sr-only"> (opens in a new tab)</span>
         </a>
-        {locator ? `. ${locator}` : ""}
+        {locator ? ` · ${locator}` : ""}
       </span>
     </p>
   );

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { ChairFlight } from "@/components/chair-flight";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { RevealObserver } from "@/components/motion";
-import { QuickBar } from "@/components/quick-bar";
+import { SocialDock } from "@/components/social-dock";
+import { VideoDock } from "@/components/video-dock";
 import { site } from "@/content/site";
 import { SHOW_DRAFTS, SITE_LAUNCHED, SITE_URL } from "@/lib/env";
 import "./globals.css";
@@ -43,8 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
         {/* Outside <main>, so they stay put on every page and keep their state between pages. */}
-        <QuickBar />
-        <ChairFlight />
+        <VideoDock />
+        <SocialDock />
         <RevealObserver />
       </body>
     </html>

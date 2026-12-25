@@ -17,8 +17,8 @@ export function Gallery({ videos, photos }: { videos: Video[]; photos: Photo[] }
   const viewer = useRef<HTMLDialogElement>(null);
   const show = (c: string) => category === "All" || category === c;
   const items = [
-    ...art.map((a) => ({ key: a.id, src: a.src, alt: a.alt, caption: `Illustration. ${a.caption}` })),
-    ...photos.map((p) => ({ key: p.id, src: { src: p.src, width: p.width, height: p.height }, alt: p.alt, caption: `${p.caption}. ${p.place}, ${p.date}. Used with consent` })),
+    ...art.map((a) => ({ key: a.id, src: a.src, alt: a.alt, caption: `Illustration · ${a.caption}` })),
+    ...photos.map((p) => ({ key: p.id, src: { src: p.src, width: p.width, height: p.height }, alt: p.alt, caption: `${p.caption} · ${p.place}, ${p.date} · Used with consent` })),
   ];
   const current = items[index]!;
   const step = (d: number) => setIndex((i) => (i + d + items.length) % items.length);
@@ -37,7 +37,7 @@ export function Gallery({ videos, photos }: { videos: Video[]; photos: Photo[] }
 
       {show("Video") && (
         <section aria-labelledby="video-heading" className="wrap section">
-          <h2 id="video-heading" className="t-display text-navy">Screening room</h2>
+          <h2 id="video-heading" className="t-title text-navy">Screening room</h2>
           {videos.length === 0 ? (
             <div className="on-dark mt-8 flex aspect-[4/3] flex-col items-center justify-center bg-ink p-6 text-center text-parchment sm:aspect-[21/9]">
               <VideoOff aria-hidden="true" size={40} className="text-gold" />
@@ -61,19 +61,19 @@ export function Gallery({ videos, photos }: { videos: Video[]; photos: Photo[] }
       )}
 
       {show("Illustrations") && (
-        <section aria-labelledby="art-heading" className="bg-white">
+        <section aria-labelledby="art-heading" className="on-dark bg-navy text-parchment">
           <div className="wrap section">
-            <h2 id="art-heading" className="t-display text-navy">Illustration gallery</h2>
-            <p className="t-statement mt-4 max-w-[32em]">Screen-print scenes of issues and ideas. They are drawings, not photographs of real events.</p>
+            <h2 id="art-heading" className="t-title">Illustration gallery</h2>
+            <p className="t-lead mt-3 max-w-xl">Screen-print scenes of issues and ideas. They are drawings, not photographs of real events.</p>
             <ul className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
               {art.map((a, i) => (
-                <li key={a.id} className={`mb-7 break-inside-avoid ${["", "-rotate-[0.7deg]", "rotate-[0.6deg]"][i % 3]}`}>
+                <li key={a.id} className="mb-6 break-inside-avoid">
                   <button type="button" onClick={() => open(i)} className={`group relative block w-full overflow-hidden text-left ${a.id === "raised-hands" ? "bg-parchment" : ""}`}>
-                    <Image src={a.src} alt={a.alt} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" className="h-auto w-full" />
+                    <Image src={a.src} alt={a.alt} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span className="absolute right-2 top-2 flex size-11 items-center justify-center bg-parchment text-navy"><Expand aria-hidden="true" size={18} /></span>
                     <span className="sr-only">Open larger view</span>
                   </button>
-                  <p className="t-caption mt-2"><b>Illustration</b> {a.caption}</p>
+                  <p className="t-caption mt-2"><span className="font-bold uppercase tracking-widest">Illustration</span> · {a.caption}</p>
                 </li>
               ))}
             </ul>
@@ -82,13 +82,12 @@ export function Gallery({ videos, photos }: { videos: Video[]; photos: Photo[] }
       )}
 
       {show("Photography") && (
-        <section aria-labelledby="photo-heading" className={photos.length ? "" : "on-dark bg-green text-white"}>
-          <div className="wrap section">
-          <h2 id="photo-heading" className={photos.length ? "t-display text-navy" : "t-lead"}>Photography</h2>
+        <section aria-labelledby="photo-heading" className="wrap section">
+          <h2 id="photo-heading" className="t-title text-navy">Photography</h2>
           {photos.length === 0 ? (
-            <div className="mt-4 grid gap-x-[clamp(2rem,6vw,6rem)] gap-y-8 md:grid-cols-2">
-              <p className="t-display">No photographs yet. We will not borrow faces.</p>
-              <p className="t-statement max-w-[32em]">Project 2029 publishes photographs of people only with their recorded consent, and with a guardian&apos;s consent for anyone under 18. Each one will carry its place and date.</p>
+            <div className="mt-8 grid items-center gap-8 border-2 border-dashed border-stone p-8 md:grid-cols-2 md:p-12">
+              <p className="t-statement text-navy">No photographs yet. We will not borrow faces.</p>
+              <p>Project 2029 publishes photographs of people only with their recorded consent, and with a guardian&apos;s consent for anyone under 18. Each one will carry its place and date.</p>
             </div>
           ) : (
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -97,12 +96,11 @@ export function Gallery({ videos, photos }: { videos: Video[]; photos: Photo[] }
                   <button type="button" className="block w-full" onClick={() => open(art.length + i)}>
                     <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 64rem) 30vw, 90vw" className="h-auto w-full" />
                   </button>
-                  <p className="t-caption mt-2">{p.caption}. {p.place}, {p.date}. Used with consent</p>
+                  <p className="t-caption mt-2">{p.caption} · {p.place}, {p.date} · Used with consent</p>
                 </li>
               ))}
             </ul>
           )}
-          </div>
         </section>
       )}
 

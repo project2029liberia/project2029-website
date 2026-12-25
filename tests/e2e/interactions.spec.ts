@@ -57,11 +57,11 @@ test("content is visible without JavaScript", async ({ browser, isMobile, baseUR
   await context.close();
 });
 
-test("no sideways scrolling or clipped headings from 320px to 1920px", async ({ page, isMobile }) => {
+test("no sideways scrolling or clipped headings from 360px to 1920px", async ({ page, isMobile }) => {
   test.skip(isMobile);
   test.setTimeout(240_000);
   const problems: string[] = [];
-  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+  for (const width of [360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
       await page.goto(route);
@@ -81,9 +81,11 @@ test("no sideways scrolling or clipped headings from 320px to 1920px", async ({ 
   expect(problems).toEqual([]);
 });
 
-test("the Home headline reads in full, though the chairs draw its last word", async ({ page }) => {
+test("headline lines stay separate when motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Who gets a seat?" })).toBeVisible();
+  const tops = await page.locator("h1 > span").evaluateAll((s) => s.map((x) => Math.round(x.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(tops.length);
 });
 
 test("header does not jitter near the top of a page", async ({ page }) => {

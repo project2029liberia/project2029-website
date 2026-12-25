@@ -1,13 +1,12 @@
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BigList } from "@/components/big-list";
-import { ChairImage } from "@/components/chairs";
-import { Breadcrumbs, Stage } from "@/components/page-opening";
-import { ResourceSpine, shelf } from "@/components/resource-spine";
-import { chairsFor, getPillar, pillars, toneClass } from "@/content/pillars";
-import { getResource, resources } from "@/content/resources";
-import { fileSize } from "@/lib/files";
+import { Art } from "@/components/art";
+import { Breadcrumbs, Lines } from "@/components/page-opening";
+import { illustrations } from "@/content/illustrations";
+import { getPillar, pillars, toneClass } from "@/content/pillars";
+import { getResource } from "@/content/resources";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -21,53 +20,84 @@ export async function generateMetadata({ params }: PageProps<"/pillars/[slug]">)
 export default async function PillarPage({ params }: PageProps<"/pillars/[slug]">) {
   const pillar = getPillar((await params).slug);
   if (!pillar) notFound();
-  const next = pillars[(pillars.indexOf(pillar) + 1) % pillars.length]!;
-  const chairs = chairsFor(pillar);
+  const i = pillars.indexOf(pillar);
+  const next = pillars[(i + 1) % pillars.length]!;
+  const art = illustrations[pillar.art];
+  const onDark = pillar.tone !== "parchment";
 
   return (
     <>
-      <Stage tone={pillar.tone} form={chairs.form} label={chairs.label} seatTag={pillar.slug === "identify" ? "up" : undefined} title={pillar.title} lead={pillar.idea}
-        before={<Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/pillars", label: "Our Pillars" }, { label: pillar.title }]} />} />
+      <header className={`${toneClass[pillar.tone]} ${onDark ? "" : "grain"}`}>
+        <div className="wrap py-10">
+          <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/pillars", label: "Our Pillars" }, { label: pillar.title }]} />
+          <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p aria-hidden="true" className="t-number rise">{pillar.number}</p>
+              <h1 className="t-display mt-4"><Lines lines={[pillar.title]} /></h1>
+              <p className="t-statement rise mt-6" style={{ "--d": "0.2s" } as React.CSSProperties}>{pillar.idea}</p>
+            </div>
+            <div className="lg:col-span-6">
+              <Art art={art} priority tone={onDark ? "light" : "dark"} sizes="(min-width: 64rem) 45vw, 70vw"
+                // The spotlight needs the frame to match the artwork, so this one is limited by width only.
+                className={`mx-auto ${pillar.art === "emptySeat" ? "max-w-[30rem] lg:max-w-2xl" : "max-w-2xl"}`}
+                imgClassName={pillar.art === "emptySeat" ? "" : `max-h-[22rem] object-contain lg:max-h-[34rem] ${pillar.art === "raisedHands" ? "brightness-0 invert" : ""}`} />
+            </div>
+          </div>
+        </div>
+      </header>
 
-      <nav aria-label="The five pillars">
-        <ol className="grid grid-cols-[repeat(5,minmax(8.25rem,1fr))] overflow-x-auto">
-          {pillars.map((p, i) => (
-            <li key={p.slug} className={toneClass[p.tone]}>
-              <Link href={`/pillars/${p.slug}`} aria-current={p === pillar ? "page" : undefined}
-                className="grid h-full gap-2.5 border-t-[10px] border-transparent p-4 -outline-offset-8 hover:border-current aria-[current=page]:border-gold">
-                <ChairImage form={chairsFor(p).form} tone={p.tone} className="mx-auto h-24 w-auto md:h-32" />
-                <span className="font-shout text-[clamp(1.1rem,2vw,1.9rem)] uppercase leading-none">{i + 1} {p.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <div className="wrap section grid gap-14 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-7">
+          <p data-reveal="up" className="t-statement text-navy">{pillar.detail}</p>
+        </div>
+        <section aria-labelledby="actions-h" className="self-start border-t-8 border-red bg-white p-8 lg:col-span-4 lg:col-start-9">
+          <h2 id="actions-h" className="t-subhead text-navy">Key activities</h2>
+          <ul className="mt-5 space-y-4">
+            {pillar.activities.map((a) => <li key={a} className="flex gap-3"><Check aria-hidden="true" className="mt-1 flex-none text-red" size={20} />{a}</li>)}
+          </ul>
+          <Link href="/get-involved" className="btn btn-red mt-7 w-full">Get Involved <ArrowRight aria-hidden="true" size={16} /></Link>
+        </section>
+      </div>
 
-      <section aria-label="What this pillar does" className="wrap section grid justify-items-start gap-6">
-        <p className="max-w-[26em] font-statement text-[clamp(1.5rem,3vw,2.75rem)] font-black leading-[1.2] text-navy">{pillar.detail}</p>
-        <Link href="/pillars" className="link-arrow text-navy">All five pillars</Link>
+      <section aria-labelledby="resources-h" className="wrap pb-[clamp(4rem,9vw,8.5rem)]">
+        <h2 id="resources-h" className="t-title text-navy">Read more</h2>
+        <ul className="mt-8 border-t-2 border-navy">
+          {pillar.resources.map((slug) => {
+            const r = getResource(slug)!;
+            return (
+              <li key={slug} className="border-b-2 border-navy">
+                <Link href={`/resources/${r.slug}`} className="group flex items-center justify-between gap-6 py-6">
+                  <span><span className="t-kicker block text-red">{r.type}</span><span className="t-statement text-navy">{r.title}</span></span>
+                  <ArrowRight aria-hidden="true" className="flex-none text-red transition-transform group-hover:translate-x-1.5" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <BigList id="actions-h" title="Key activities" items={pillar.activities} tone={pillar.tone === "parchment" ? toneClass.navy : toneClass[pillar.tone]} action={{ href: "/get-involved", label: "Get Involved" }} />
-
-      <section aria-labelledby="resources-h" className="bg-white">
+      <section aria-labelledby="related-h" className="bg-white">
         <div className="wrap section">
-          <h2 id="resources-h" className="t-display text-navy">Read more</h2>
-          <ul className={`mt-9 ${shelf}`}>
-            {pillar.resources.map((slug) => {
-              const r = getResource(slug)!;
-              return <li key={slug} className="xl:col-span-2"><ResourceSpine resource={r} index={resources.indexOf(r)} size={fileSize(`downloads/${slug}.pdf`)} /></li>;
+          <h2 id="related-h" className="t-title text-navy">Related pillars</h2>
+          <ul className="mt-8 grid gap-2 md:grid-cols-3">
+            {pillar.related.map((slug) => {
+              const p = getPillar(slug)!;
+              return (
+                <li key={slug}>
+                  <Link href={`/pillars/${p.slug}`} className={`group flex h-full min-h-56 flex-col justify-between border-2 border-navy p-6 ${toneClass[p.tone]}`}>
+                    <span className="font-shout text-6xl">{p.number}</span>
+                    <span className="mt-6 flex items-end justify-between gap-3"><span className="font-shout text-3xl uppercase leading-none">{p.title}</span><ArrowRight aria-hidden="true" className="flex-none transition-transform group-hover:translate-x-1.5" /></span>
+                  </Link>
+                </li>
+              );
             })}
           </ul>
+          <div className="mt-10 flex flex-wrap justify-between gap-4 text-navy">
+            <Link href="/pillars" className="link-arrow"><ArrowLeft aria-hidden="true" size={16} /> All five pillars</Link>
+            <Link href={`/pillars/${next.slug}`} className="link-arrow">Next: {next.title} <ArrowRight aria-hidden="true" size={16} /></Link>
+          </div>
         </div>
       </section>
-
-      <Link href={`/pillars/${next.slug}`} className={`group block -outline-offset-8 ${toneClass[next.tone]}`}>
-        <span className="wrap block py-12">
-          <span className="t-lead block">Next</span>
-          <span className="block font-shout text-[clamp(4.75rem,19vw,20rem)] uppercase leading-[0.98] group-hover:underline group-hover:decoration-gold group-hover:decoration-[0.06em] group-hover:underline-offset-[0.08em]">{next.title}</span>
-        </span>
-      </Link>
     </>
   );
 }

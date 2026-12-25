@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 /**
  * One observer for every [data-reveal] element, so page content stays server
@@ -8,6 +9,13 @@ import { useEffect } from "react";
  * ever hidden, so nothing visible on arrival waits for JavaScript.
  */
 export function RevealObserver() {
+  const pathname = usePathname();
+  const first = useRef(pathname);
+
+  useEffect(() => {
+    if (pathname !== first.current) document.documentElement.classList.add("navigated");
+  }, [pathname]);
+
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {

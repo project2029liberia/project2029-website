@@ -14,7 +14,7 @@ The original export was not modified.
 
 ## Motion
 
-Seventy-three chairs, one for each House seat, walk between pictures as people scroll, change page or choose a fact; the gold seat can be dragged or moved with the arrow keys. Also a fuel gauge, the fact card deck, button states and section highlighting. Under `prefers-reduced-motion` nothing travels. Every resting chair picture is a plain image, so pages read without JavaScript.
+Headline line reveals, a red curtain over hero art, staggered stripes, the chair ring, one-time scroll reveals, pillar hover and focus panel, image zoom, button states, page fade, reading progress and section highlighting. All movement is off under `prefers-reduced-motion`. Only content below the screen is hidden before reveal, so the page reads without JavaScript.
 
 ## Test results (24 December 2026, local production build)
 
