@@ -128,3 +128,13 @@ test("contact address is in the footer and the privacy notice", async ({ page })
     await expect(area.getByRole("link", { name: address })).toHaveAttribute("href", `mailto:${address}`);
   }
 });
+
+test("visitors without an email app can write in Gmail or copy the address", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/about");
+  const footer = page.locator("footer");
+  await expect(footer.getByRole("link", { name: /Write in Gmail/ })).toHaveAttribute("href", "https://mail.google.com/mail/?view=cm&fs=1&to=info%40project2029liberia.org");
+  await footer.getByRole("button", { name: "Copy address" }).click();
+  await expect(footer.getByRole("status")).toHaveText("Address copied.");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("info@project2029liberia.org");
+});

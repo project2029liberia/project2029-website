@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactOptions } from "@/components/contact-options";
 import { CONTACT_EMAIL } from "@/lib/env";
 import { pageMeta } from "@/lib/seo";
 
@@ -20,6 +21,7 @@ export default function Privacy() {
         <p>Videos load from YouTube&apos;s privacy-enhanced domain only after you press play. Source and share links take you to other websites with their own policies.</p>
         <h2>Your choices</h2>
         <p>You may ask to see, correct or delete what you sent. Write to <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        <ContactOptions email={CONTACT_EMAIL} />
       </div>
     </div>
   );

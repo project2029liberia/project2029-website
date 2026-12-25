@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navigation, site } from "@/content/site";
 import { CONTACT_EMAIL } from "@/lib/env";
 import { Logo, Stripes } from "./brand";
+import { ContactOptions } from "./contact-options";
 
 export function Footer() {
   return (
@@ -24,7 +25,10 @@ export function Footer() {
           <div className="space-y-4 md:col-span-4">
             <p className="font-semibold">{site.attribution}</p>
             <p>Project 2029 is non-partisan. {site.nonPartisan.replace("Project 2029", "It")}</p>
-            <p>Contact us: <a className="inline-flex min-h-11 items-center break-all underline hover:text-gold" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+            <div>
+              <p>Contact us: <a className="inline-flex min-h-11 items-center break-all underline hover:text-gold" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+              <ContactOptions email={CONTACT_EMAIL} />
+            </div>
           </div>
         </div>
       </div>
