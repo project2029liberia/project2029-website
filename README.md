@@ -41,7 +41,7 @@ Copy `.env.example` to `.env.local`.
 | `NEXT_PUBLIC_SITE_URL` | Public address, used for canonical links, sitemap and share previews |
 | `NEXT_PUBLIC_SITE_LAUNCHED` | `true` allows indexing and removes the preview strip |
 | `NEXT_PUBLIC_SHOW_DRAFTS` | `true` shows labelled placeholder stories and video (private previews only) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Confirmed address for privacy requests |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact address in the footer and privacy notice. Defaults to info@project2029liberia.org |
 | `INTEREST_WEBHOOK_URL` / `INTEREST_WEBHOOK_TOKEN` | Server-only. Where form submissions are stored |
 
 `NEXT_PUBLIC_*` values are fixed at build time, so rebuild after changing them.

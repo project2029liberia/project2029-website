@@ -24,7 +24,7 @@ export function Footer() {
           <div className="space-y-4 md:col-span-4">
             <p className="font-semibold">{site.attribution}</p>
             <p>Project 2029 is non-partisan. {site.nonPartisan.replace("Project 2029", "It")}</p>
-            {CONTACT_EMAIL && <p><a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+            <p>Contact us: <a className="inline-flex min-h-11 items-center break-all underline hover:text-gold" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           </div>
         </div>
       </div>

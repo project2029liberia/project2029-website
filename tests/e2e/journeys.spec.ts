@@ -120,3 +120,11 @@ test("fuel gauge needle sweeps from green to red", async ({ page }) => {
   await page.mouse.move(0, 0);
   expect(await animation()).toBe("gauge");
 });
+
+test("contact address is in the footer and the privacy notice", async ({ page }) => {
+  await page.goto("/privacy");
+  const address = "info@project2029liberia.org";
+  for (const area of [page.locator("footer"), page.locator("main")]) {
+    await expect(area.getByRole("link", { name: address })).toHaveAttribute("href", `mailto:${address}`);
+  }
+});

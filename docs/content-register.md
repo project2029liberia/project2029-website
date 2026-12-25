@@ -49,7 +49,7 @@ The Constitution text is the 1986 version with amendments as published by the so
 3. All draft copy listed above, and the four resource guides and PDFs.
 4. The Google Form names the pillars Identify, Prepare, Organize, Elect, Account; the framework and website say Vet, not Organize. Correct the form.
 5. The website says registration is for people aged 18 or over, but the Google Form does not ask for age.
-6. The privacy notice (needs legal review), and a contact address for data requests.
+6. The privacy notice (needs legal review). The contact address for data requests is info@project2029liberia.org; confirm that the mailbox receives mail and is checked.
 7. Who can read the Google Form responses and how long they are kept.
 8. A way for readers to report a wrong figure. The "Did You Know?" page invites this, and no channel exists yet.
 9. The illustrations. Two were cropped from the Stitch export; six were generated with an AI image model for this build. All are captioned "Illustration" and show no real person.

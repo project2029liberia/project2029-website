@@ -19,7 +19,7 @@ export default function Privacy() {
         <h2>Videos and links</h2>
         <p>Videos load from YouTube&apos;s privacy-enhanced domain only after you press play. Source and share links take you to other websites with their own policies.</p>
         <h2>Your choices</h2>
-        <p>You may ask to see, correct or delete what you sent. {CONTACT_EMAIL ? <>Write to <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : "A contact address for these requests must be confirmed before registration opens."}</p>
+        <p>You may ask to see, correct or delete what you sent. Write to <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </div>
     </div>
   );
