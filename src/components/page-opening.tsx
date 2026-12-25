@@ -1,13 +1,48 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import type { PillarTone } from "@/content/pillars";
+import { toneClass } from "@/content/pillars";
+import type { Form, Tone } from "@/lib/chairs";
+import { ChairStage } from "./chairs";
 
-export function Lines({ lines }: { lines: React.ReactNode[] }) {
+export const fieldClass: Record<Tone, string> = { ...(toneClass satisfies Record<PillarTone, string>), ink: "bg-ink text-parchment on-dark" };
+
+interface StageProps {
+  tone: Tone; form: Form;
+  /** What the chairs show, for people who cannot see them. */
+  label: string;
+  title: React.ReactNode;
+  lead?: React.ReactNode;
+  /** Beside the chairs, above and below them, or inside the ring they make. */
+  layout?: "side" | "wide" | "inside";
+  seatTag?: "left" | "up" | "below";
+  before?: React.ReactNode;
+  /** Long titles need a smaller size. */
+  long?: boolean;
+  children?: React.ReactNode;
+}
+
+/** A page's opening: its headline and the seventy-three chairs in this page's formation. */
+export function Stage({ tone, form, label, title, lead, layout = "side", seatTag, before, long, children }: StageProps) {
+  const heading = <h1 className={long ? "t-display" : "t-shout"}>{title}</h1>;
+  const chairs = <div className="slot"><ChairStage inline form={form} tone={tone} label={label} seatTag={seatTag} /></div>;
   return (
-    <>
-      {lines.map((line, i) => (
-        <span key={i} className="line-mask"><span style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>{line}{i < lines.length - 1 ? " " : ""}</span></span>
-      ))}
-    </>
+    <header className={`stage stage-${layout} ${fieldClass[tone]}`}>
+      {layout === "wide" ? (
+        <>
+          <div className="stage-text">{before}{heading}</div>
+          {chairs}
+          <div className="stage-foot"><p className="t-lead">{lead}</p>{children && <div className="flex flex-wrap gap-3.5">{children}</div>}</div>
+        </>
+      ) : (
+        <>
+          {layout === "inside" && chairs}
+          <div className="stage-text">{before}{heading}{lead && <p className="t-lead">{lead}</p>}{children}</div>
+          {layout === "side" && chairs}
+        </>
+      )}
+      <small className="stage-note">Illustration</small>
+    </header>
   );
 }
 

@@ -18,7 +18,7 @@ const watchRoomy = (notify: () => void) => {
 
 const MIN_WIDTH = 256;
 /** Widest the player may be while the whole video still fits on screen. */
-const maxWidth = () => Math.max(MIN_WIDTH, Math.round(Math.min(720, window.innerWidth - 24, ((window.innerHeight - 232) * 16) / 9)));
+const maxWidth = () => Math.max(MIN_WIDTH, Math.round(Math.min(720, window.innerWidth - 24, ((window.innerHeight - 290) * 16) / 9)));
 
 // The player is anchored bottom-left, so it grows by dragging right or up.
 const handles = {
@@ -92,16 +92,12 @@ export function VideoDock() {
     : feed.unavailable && channelId && `https://www.youtube-nocookie.com/embed/videoseries?list=${uploadsPlaylistId(channelId)}&autoplay=1&rel=0`;
 
   return (
-    <aside aria-label="Latest videos" className="no-print fixed bottom-3 left-3 z-30" onKeyDown={(e) => e.key === "Escape" && open && toggle(false)}>
+    <aside aria-label="Latest videos" className={`no-print ${open ? "quick-panel left-3" : "col-start-1 row-start-1"}`} onKeyDown={(e) => e.key === "Escape" && open && toggle(false)}>
       {!open ? (
-        <button ref={opener} type="button" aria-expanded="false" onClick={() => toggle(true)}
-          className="on-dark flex min-h-12 items-center gap-2.5 border-2 border-gold bg-navy py-2 pl-2 pr-4 text-parchment shadow-lg">
-          <span className="flex size-8 items-center justify-center rounded-full bg-red text-white"><Play aria-hidden="true" size={14} fill="currentColor" /></span>
-          <span className="t-kicker">Watch</span>
-        </button>
+        <button ref={opener} type="button" aria-expanded="false" onClick={() => toggle(true)} className="on-dark quick-item dock-tab dock-tab-left">Watch</button>
       ) : (
         <div style={{ width: `min(${width}px, calc(100vw - 1.5rem))` }}
-          className={`on-dark relative flex max-h-[calc(100dvh-7rem)] flex-col border-2 border-gold bg-navy text-parchment shadow-2xl ${dragging ? "select-none [&_iframe]:pointer-events-none" : ""}`}>
+          className={`on-dark relative flex max-h-[calc(100dvh-10rem)] flex-col border-2 border-gold bg-navy text-parchment shadow-2xl ${dragging ? "select-none [&_iframe]:pointer-events-none" : ""}`}>
           <div role="separator" aria-orientation="vertical" aria-label="Resize video player" tabIndex={0}
             aria-valuemin={MIN_WIDTH} aria-valuemax={720} aria-valuenow={width}
             onKeyDown={(e) => {

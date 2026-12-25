@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, Share2 } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { socialLinks } from "@/content/site";
 import { Logo, Stripes } from "./brand";
@@ -36,15 +36,11 @@ export function SocialDock() {
   };
 
   return (
-    <aside aria-label="Social media" className="no-print fixed bottom-3 right-3 z-30" onKeyDown={(e) => e.key === "Escape" && open && toggle(false)}>
+    <aside aria-label="Social media" className={`no-print ${open ? "quick-panel right-3" : "col-start-2 row-start-1"}`} onKeyDown={(e) => e.key === "Escape" && open && toggle(false)}>
       {!open ? (
-        <button ref={opener} type="button" aria-expanded="false" onClick={() => toggle(true)}
-          className="on-dark flex min-h-12 items-center gap-2.5 border-2 border-gold bg-navy py-2 pl-2 pr-4 text-parchment shadow-lg">
-          <span className="flex size-8 items-center justify-center rounded-full bg-red text-white"><Share2 aria-hidden="true" size={14} /></span>
-          <span className="t-kicker">Follow us</span>
-        </button>
+        <button ref={opener} type="button" aria-expanded="false" onClick={() => toggle(true)} className="on-dark quick-item dock-tab dock-tab-right">Follow us</button>
       ) : (
-        <div className="on-dark w-[min(16rem,calc(100vw-1.5rem))] border-2 border-gold bg-navy text-parchment shadow-2xl">
+        <div className="on-dark w-[min(17rem,calc(100vw-1.5rem))] border-2 border-gold bg-navy text-parchment shadow-2xl">
           <div className="flex items-center gap-3 py-2 pl-3 pr-1">
             <Logo variant="mark-dark" className="h-auto w-16 flex-none" />
             <h2 className="t-kicker flex-1 text-gold">Follow us</h2>

@@ -1,14 +1,13 @@
-import { ArrowDown, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import { Art } from "@/components/art";
 import { InterestForm } from "@/components/interest-form";
 import { MembershipForm } from "@/components/membership-form";
-import { Lines } from "@/components/page-opening";
+import { Stage } from "@/components/page-opening";
 import { introduction } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
-import { site } from "@/content/site";
 import { SHOW_DRAFTS } from "@/lib/env";
 import { pageMeta } from "@/lib/seo";
 
@@ -30,52 +29,44 @@ export default async function GetInvolved() {
   const showInterestForm = !demo || SHOW_DRAFTS;
   return (
     <>
-      <header className="on-dark overflow-hidden bg-red text-parchment">
-        <div className="wrap grid items-center gap-8 lg:grid-cols-12">
-          <div className="py-14 lg:col-span-8">
-            <p className="t-kicker">Get Involved</p>
-            <h1 className="t-shout mt-5"><Lines lines={["Step up.", "Show up."]} /></h1>
-            <p className="t-lead rise mt-7 max-w-xl text-white" style={{ "--d": "0.25s" } as React.CSSProperties}>Young Liberians, mentors and institutions each have a part. Choose yours.</p>
-            <a href="#register" className="btn btn-parchment rise mt-8" style={{ "--d": "0.35s" } as React.CSSProperties}>Join the movement <ArrowDown aria-hidden="true" size={16} /></a>
-          </div>
-          <figure className="mx-auto w-full max-w-sm self-end lg:col-span-4">
-            <Image src={illustrations.raisedHand.src} alt={illustrations.raisedHand.alt} priority sizes="(min-width: 64rem) 30vw, 24rem" className="h-auto w-full" />
-            <figcaption className="t-caption py-2 font-bold uppercase tracking-widest">Illustration</figcaption>
-          </figure>
-        </div>
-      </header>
+      <Stage tone="red" form="table" layout="inside" seatTag="below" label="Seventy-three chairs around one long table. The gold chair is pulled out for you, and marked: Your seat?"
+        title="Step up. Show up." lead="Young Liberians, mentors and institutions each have a part. Choose yours.">
+        <a href="#register" className="btn btn-navy">Join the movement</a>
+      </Stage>
 
-      <section id="register" aria-labelledby="register-h" className="grain">
-        <div className="wrap section max-w-5xl">
-          <h2 id="register-h" className="t-display mb-8 text-navy">Register with us.</h2>
-          <p className="t-lead">{introduction}</p>
-          <p className="t-statement mb-10 mt-6 text-navy">{site.signOff}</p>
+      <section id="register" aria-labelledby="register-h" className="bg-white">
+        <div className="wrap section">
+          <div className="mb-14 grid items-center gap-x-[clamp(2rem,6vw,6rem)] gap-y-9 md:grid-cols-[1.7fr_1fr]">
+            <div className="grid gap-7">
+              <h2 id="register-h" className="t-display text-navy">Register with us.</h2>
+              <p className="t-statement">{introduction}</p>
+            </div>
+            <Art art={illustrations.raisedHand} sizes="(min-width: 48rem) 30vw, 20rem" className="max-md:max-w-xs" />
+          </div>
           <MembershipForm />
         </div>
       </section>
 
       {showInterestForm && (
-        <section id="interest" aria-labelledby="interest-h" className="bg-parchment">
-          <div className="wrap section max-w-5xl">
+        <section id="interest" aria-labelledby="interest-h">
+          <div className="wrap section">
             <h2 id="interest-h" className="t-title mb-10 text-navy">Or send a short note of interest.</h2>
             <InterestForm demo={demo} />
           </div>
         </section>
       )}
 
-      <section aria-labelledby="faq-h" className="bg-white">
-        <div className="wrap section grid gap-10 lg:grid-cols-12">
-          <h2 id="faq-h" className="t-title text-navy lg:col-span-4">Before you send it</h2>
-          <div className="border-t-2 border-navy lg:col-span-8">
-            {faqs.map(([q, a]) => (
-              <details key={q} className="border-b-2 border-navy">
-                <summary className="t-subhead flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-navy">{q}<Plus aria-hidden="true" className="faq-icon flex-none text-red" /></summary>
-                <p className="max-w-2xl pb-6">{a}</p>
-              </details>
-            ))}
-            <p className="mt-6"><Link href="/privacy" className="underline">Read the privacy notice</Link></p>
-          </div>
+      <section aria-labelledby="faq-h" className="wrap section">
+        <h2 id="faq-h" className="t-display text-navy">Before you send it</h2>
+        <div className="mt-9 border-b-4 border-navy">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="border-t-4 border-navy">
+              <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-5 font-statement text-[clamp(1.3rem,2.2vw,2rem)] font-black leading-tight text-navy hover:text-red">{q}<Plus aria-hidden="true" className="faq-icon flex-none text-red" /></summary>
+              <p className="max-w-[36em] pb-7 text-lg">{a}</p>
+            </details>
+          ))}
         </div>
+        <p className="mt-7"><Link href="/privacy" className="link-arrow text-navy">Read the privacy notice</Link></p>
       </section>
     </>
   );

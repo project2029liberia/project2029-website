@@ -18,23 +18,24 @@ export function BillStepper() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Stages of a bill" className="grid grid-cols-2 gap-1 md:grid-cols-4" onKeyDown={onKey}>
+      <div role="tablist" aria-label="Stages of a bill" className="grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-4" onKeyDown={onKey}>
         {billStages.map((s, i) => (
           <button key={s.title} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`stage-tab-${i}`} aria-controls="stage-panel"
             aria-selected={active === i} tabIndex={active === i ? 0 : -1} onClick={() => setActive(i)}
-            className="border-t-8 border-navy/20 px-1 py-4 text-left transition-colors aria-selected:border-red">
-            <span className="block font-shout text-4xl text-red">{i + 1}</span>
-            <span className="t-subhead text-navy">{s.title}</span>
+            style={{ "--i": i } as React.CSSProperties}
+            className="cursor-pointer self-start border-b-[6px] border-transparent pb-3 text-left transition-colors hover:border-parchment aria-selected:border-gold md:mt-[calc(var(--i)*2.25rem)]">
+            <span className="block font-shout text-[clamp(5rem,9vw,8.25rem)] leading-none text-gold">{i + 1}</span>
+            <span className="t-subhead mt-2 block">{s.title}</span>
           </button>
         ))}
       </div>
-      <div role="tabpanel" id="stage-panel" aria-labelledby={`stage-tab-${active}`} tabIndex={0} className="mt-4 grid gap-6 bg-navy p-8 text-parchment md:grid-cols-[2fr_1fr] md:p-10">
+      <div role="tabpanel" id="stage-panel" aria-labelledby={`stage-tab-${active}`} tabIndex={0} className="on-light mt-8 grid gap-6 bg-parchment p-7 text-navy md:grid-cols-[2fr_1fr] md:p-10">
         <div>
           <p className="t-statement">{billStages[active]!.body}</p>
-          <p className="t-caption mt-4">Constitution of Liberia, 1986 · {billStages[active]!.cite}</p>
+          <p className="t-caption mt-4">Constitution of Liberia, 1986, {billStages[active]!.cite}</p>
         </div>
-        <div className="border-t-2 border-gold pt-4 md:border-l-2 md:border-t-0 md:pl-6 md:pt-0">
-          <h3 className="t-kicker text-gold">Your move</h3>
+        <div className="border-t-[5px] border-gold pt-4 md:border-l-[5px] md:border-t-0 md:pl-6 md:pt-0">
+          <h3 className="t-kicker">Your move</h3>
           <p className="mt-2 font-semibold">{billStages[active]!.ask}</p>
         </div>
       </div>
