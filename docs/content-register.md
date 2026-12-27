@@ -41,6 +41,7 @@ The Constitution text is the 1986 version with amendments as published by the so
 | Pillar names, aims, descriptions and key activities | Public Identity & Positioning Framework | Working draft |
 | Home page story: six chapters from daily costs to taking part, including "Public decisions touch all three" | Written for this build | Draft |
 | About page story: six chapter headlines and lines | Written for this build | Draft |
+| Get Involved: what Member, Volunteer and Supporter each mean | Written for this build from the form wording; confirm against the movement guidelines | Draft |
 | Did You Know page text and actions | Written for this build | Draft |
 | About page narrative, FAQs, privacy notice | Written for this build | Draft |
 

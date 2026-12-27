@@ -146,3 +146,10 @@ test("story says where you are and how to go on", async ({ page }) => {
   await expect(story.getByRole("button", { name: "Voice" })).toHaveAttribute("aria-current", "step");
   await expect(cue).toBeHidden();
 });
+
+test("get involved explains the three ways in and leads to the form", async ({ page }) => {
+  await page.goto("/get-involved");
+  for (const name of ["Member", "Volunteer", "Supporter"]) await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Offer to volunteer" }).click();
+  await expect(page).toHaveURL(/#register$/);
+});

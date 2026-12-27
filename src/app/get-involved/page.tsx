@@ -14,6 +14,13 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta("Get Involved", "Step up and show up: ways for young Liberians, mentors and institutions to take part in Project 2029.", "/get-involved");
 
+/** The three choices the registration form offers. Say nothing here that the form and guidelines do not. */
+const ways = [
+  { name: "Member", text: "Apply to join the movement. Applications are processed under Project 2029's movement guidelines, so sending the form is not membership yet.", action: "Apply as a member", tone: "bg-navy text-parchment" },
+  { name: "Volunteer", text: "Offer your time. The form asks about your skills and when you are available.", action: "Offer to volunteer", tone: "bg-green text-white" },
+  { name: "Supporter", text: "Sign up as a supporter and tell us how you want to take part.", action: "Sign up as a supporter", tone: "bg-blue text-parchment" },
+];
+
 const faqs = [
   ["Is Project 2029 a political party?", "No. It is a non-partisan civic and youth leadership initiative of YOLLAI. It does not endorse any candidate or party."],
   ["Does sending the form make me a member or a candidate?", "No. It does not automatically make you a member or give you a leadership role, and it does not mean selection, endorsement, funding or candidacy."],
@@ -44,6 +51,20 @@ export default async function GetInvolved() {
           </figure>
         </div>
       </header>
+
+      <section aria-labelledby="ways-h" className="wrap section">
+        <h2 id="ways-h" data-reveal="up" className="t-display text-navy">Three ways in.</h2>
+        <p className="t-lead mt-6 max-w-xl">One form covers all three. It is for people aged 18 or over.</p>
+        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          {ways.map((w, i) => (
+            <li key={w.name} data-reveal="up" style={{ "--d": `${i * 0.1}s` } as React.CSSProperties} className={`on-dark flex flex-col p-8 ${w.tone}`}>
+              <h3 className="t-title">{w.name}</h3>
+              <p className="t-lead mb-8 mt-4">{w.text}</p>
+              <a href="#register" className="link-arrow mt-auto self-start">{w.action} <ArrowDown aria-hidden="true" size={16} /></a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section id="register" aria-labelledby="register-h" className="grain">
         <div className="wrap section max-w-5xl">
