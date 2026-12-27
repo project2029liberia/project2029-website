@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Art } from "@/components/art";
-import { Breadcrumbs, Lines } from "@/components/page-opening";
+import { PageHead } from "@/components/page-opening";
 import { illustrations } from "@/content/illustrations";
-import { getPillar, pillars, toneClass } from "@/content/pillars";
+import { getPillar, pillars } from "@/content/pillars";
 import { getResource } from "@/content/resources";
 import { pageMeta } from "@/lib/seo";
 
@@ -23,34 +23,18 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
   const i = pillars.indexOf(pillar);
   const next = pillars[(i + 1) % pillars.length]!;
   const art = illustrations[pillar.art];
-  const onDark = pillar.tone !== "parchment";
 
   return (
     <>
-      <header className={`${toneClass[pillar.tone]} ${onDark ? "" : "grain"}`}>
-        <div className="wrap py-10">
-          <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/pillars", label: "Our Pillars" }, { label: pillar.title }]} />
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p aria-hidden="true" className="t-number rise">{pillar.number}</p>
-              <h1 className="t-display mt-4"><Lines lines={[pillar.title]} /></h1>
-              <p className="t-statement rise mt-6" style={{ "--d": "0.2s" } as React.CSSProperties}>{pillar.idea}</p>
-            </div>
-            <div className="lg:col-span-6">
-              <Art art={art} priority tone={onDark ? "light" : "dark"} sizes="(min-width: 64rem) 45vw, 70vw"
-                // The spotlight needs the frame to match the artwork, so this one is limited by width only.
-                className={`mx-auto ${pillar.art === "emptySeat" ? "max-w-[30rem] lg:max-w-2xl" : "max-w-2xl"}`}
-                imgClassName={pillar.art === "emptySeat" ? "" : `max-h-[22rem] object-contain lg:max-h-[34rem] ${pillar.art === "raisedHands" ? "brightness-0 invert" : ""}`} />
-            </div>
-          </div>
-        </div>
-      </header>
+      <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/pillars", label: "Our Pillars" }, { label: pillar.title }]}
+        kicker={`Pillar ${pillar.number}`} title={[pillar.title]} lead={pillar.idea}
+        figure={<Art art={art} priority sizes="(min-width: 64rem) 40vw, 90vw" className="mx-auto max-w-lg" imgClassName="max-h-[30rem] object-contain" />} />
 
       <div className="wrap section grid gap-14 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           <p data-reveal="up" className="t-statement text-navy">{pillar.detail}</p>
         </div>
-        <section aria-labelledby="actions-h" className="self-start border-t-8 border-red bg-white p-8 lg:col-span-4 lg:col-start-9">
+        <section aria-labelledby="actions-h" className="self-start border-t-4 border-red pt-6 lg:col-span-4 lg:col-start-9">
           <h2 id="actions-h" className="t-subhead text-navy">Key activities</h2>
           <ul className="mt-5 space-y-4">
             {pillar.activities.map((a) => <li key={a} className="flex gap-3"><Check aria-hidden="true" className="mt-1 flex-none text-red" size={20} />{a}</li>)}
@@ -61,11 +45,11 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
 
       <section aria-labelledby="resources-h" className="wrap pb-[clamp(4rem,9vw,8.5rem)]">
         <h2 id="resources-h" className="t-title text-navy">Read more</h2>
-        <ul className="mt-8 border-t-2 border-navy">
+        <ul className="mt-8 border-t border-navy">
           {pillar.resources.map((slug) => {
             const r = getResource(slug)!;
             return (
-              <li key={slug} className="border-b-2 border-navy">
+              <li key={slug} className="border-b border-navy">
                 <Link href={`/resources/${r.slug}`} className="group flex items-center justify-between gap-6 py-6">
                   <span><span className="t-kicker block text-red">{r.type}</span><span className="t-statement text-navy">{r.title}</span></span>
                   <ArrowRight aria-hidden="true" className="flex-none text-red transition-transform group-hover:translate-x-1.5" />
@@ -76,17 +60,18 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
         </ul>
       </section>
 
-      <section aria-labelledby="related-h" className="bg-white">
+      <section aria-labelledby="related-h" className="border-t border-navy">
         <div className="wrap section">
           <h2 id="related-h" className="t-title text-navy">Related pillars</h2>
-          <ul className="mt-8 grid gap-2 md:grid-cols-3">
+          <ul className="mt-8 border-t border-navy">
             {pillar.related.map((slug) => {
               const p = getPillar(slug)!;
               return (
-                <li key={slug}>
-                  <Link href={`/pillars/${p.slug}`} className={`group flex h-full min-h-56 flex-col justify-between border-2 border-navy p-6 ${toneClass[p.tone]}`}>
-                    <span className="font-shout text-6xl">{p.number}</span>
-                    <span className="mt-6 flex items-end justify-between gap-3"><span className="font-shout text-3xl uppercase leading-none">{p.title}</span><ArrowRight aria-hidden="true" className="flex-none transition-transform group-hover:translate-x-1.5" /></span>
+                <li key={slug} className="border-b border-navy">
+                  <Link href={`/pillars/${p.slug}`} className="group grid grid-cols-[4rem_1fr_auto] items-center gap-4 py-5 text-navy">
+                    <span className="font-shout text-4xl text-red">{p.number}</span>
+                    <span className="font-shout text-3xl uppercase leading-none">{p.title}</span>
+                    <ArrowRight aria-hidden="true" className="text-red transition-transform group-hover:translate-x-1.5" />
                   </Link>
                 </li>
               );

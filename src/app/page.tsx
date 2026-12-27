@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Marker, Stripes } from "@/components/brand";
+import { Marker } from "@/components/brand";
 import { PillarIndex } from "@/components/pillar-index";
 import { Story } from "@/components/story";
 import { StoryCard } from "@/components/story-grid";
@@ -17,9 +17,8 @@ export default function Home() {
   return (
     <>
       <Story />
-      <Stripes className="h-11" />
 
-      <section id="how" aria-labelledby="pillars-heading" className="grain">
+      <section id="how" aria-labelledby="pillars-heading">
         <div className="wrap section">
           <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <h2 id="pillars-heading" data-reveal="up" className="t-display text-navy">How we<br />get there.</h2>
@@ -30,7 +29,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="voices-heading" className="bg-white">
+      <section aria-labelledby="voices-heading" className="border-t border-navy">
         <div className="wrap section">
           <h2 id="voices-heading" data-reveal="up" className="t-display text-navy">The next chapter <Marker>is yours.</Marker></h2>
           <p data-reveal="up" className="t-lead mt-6 max-w-xl">We publish real people with their consent, never invented ones.</p>

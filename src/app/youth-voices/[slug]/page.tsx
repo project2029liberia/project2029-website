@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Art } from "@/components/art";
-import { Breadcrumbs, Lines } from "@/components/page-opening";
+import { PageHead } from "@/components/page-opening";
 import { ReadingProgress } from "@/components/reading-progress";
 import { Share } from "@/components/share";
 import { DraftBadge, StoryCard } from "@/components/story-grid";
@@ -36,15 +36,9 @@ export default async function StoryPage({ params }: PageProps<"/youth-voices/[sl
     <>
       <ReadingProgress target="story" />
       <article id="story">
-        <header className="grain">
-          <div className="wrap max-w-5xl py-10">
-            <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/youth-voices", label: "Youth Voices" }, { label: story.category }]} />
-            <p className="t-kicker mt-10 text-red">{story.category}</p>
-            <h1 className="t-display mt-4 text-navy"><Lines lines={[story.title]} /></h1>
-            <p className="t-lead mt-6">{story.summary}</p>
-            {story.status === "placeholder" && <p className="mt-5"><DraftBadge /></p>}
-          </div>
-        </header>
+        <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/youth-voices", label: "Youth Voices" }, { label: story.category }]} kicker={story.category} title={[story.title]} lead={story.summary}>
+          {story.status === "placeholder" && <p><DraftBadge /></p>}
+        </PageHead>
         <div className="wrap max-w-5xl">
           <Art art={illustrations[story.art]} priority sizes="(min-width: 64rem) 56rem, 100vw" />
         </div>
@@ -55,7 +49,7 @@ export default async function StoryPage({ params }: PageProps<"/youth-voices/[sl
         </div>
       </article>
       {related.length > 0 && (
-        <section aria-labelledby="related-h" className="bg-white">
+        <section aria-labelledby="related-h" className="border-t border-navy">
           <div className="wrap section">
             <h2 id="related-h" className="t-title mb-10 text-navy">Related stories</h2>
             <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{related.map((s) => <li key={s.slug}><StoryCard story={s} /></li>)}</ul>

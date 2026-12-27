@@ -5,16 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { illustrations } from "@/content/illustrations";
-import { pillars, toneClass, type Pillar } from "@/content/pillars";
+import { pillars, type Pillar } from "@/content/pillars";
 
 function Panel({ pillar }: { pillar: Pillar }) {
-  const art = illustrations[pillar.art === "emptySeat" ? "handover" : pillar.art];
+  const art = illustrations[pillar.art];
   return (
-    <div className={`relative flex h-full flex-col justify-between overflow-hidden p-8 ${toneClass[pillar.tone]}`}>
+    <div className={`relative flex h-full flex-col justify-between overflow-hidden p-8 border border-navy bg-white text-navy`}>
       <p className="t-lead">{pillar.detail}</p>
       <div className="relative mt-6 flex min-h-0 flex-1 items-end justify-center">
         <Image src={art.src} alt="" sizes="(min-width: 64rem) 40vw, 100vw"
-            className={`h-full max-h-full w-full ${pillar.art === "raisedHands" ? "object-contain object-bottom brightness-0 invert" : "object-contain"}`} />
+            className="h-full max-h-full w-full object-contain" />
       </div>
       <p className="t-caption mt-3 font-bold uppercase tracking-widest">Illustration</p>
     </div>

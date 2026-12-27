@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BillStepper } from "@/components/bill-stepper";
 import { Art } from "@/components/art";
-import { Lines } from "@/components/page-opening";
+import { PageHead } from "@/components/page-opening";
 import { ResourceLibrary } from "@/components/resource-library";
 import { illustrations } from "@/content/illustrations";
 import { resources } from "@/content/resources";
@@ -13,25 +13,17 @@ export const metadata: Metadata = pageMeta("Resources", "Plain-language civic gu
 export default function Resources() {
   return (
     <>
-      <header className="on-dark bg-blue text-parchment">
-        <div className="wrap grid items-end gap-10 py-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="t-kicker">Resources</p>
-            <h1 className="t-display mt-5"><Lines lines={["Read it.", "Then ask."]} /></h1>
-            <p className="t-lead rise mt-6 max-w-lg" style={{ "--d": "0.25s" } as React.CSSProperties}>Plain-language guides to how Liberia&apos;s Legislature works. Small files, sources on every one.</p>
-          </div>
-          <Art art={illustrations.studyCircle} priority tone="light" sizes="(min-width: 64rem) 45vw, 100vw" className="lg:col-span-6" />
-        </div>
-      </header>
+      <PageHead kicker="Resources" title={["Read it.", "Then ask."]} lead="Plain-language guides to how Liberia's Legislature works. Small files, sources on every one."
+        figure={<Art art={illustrations.studyCircle} priority sizes="(min-width: 64rem) 40vw, 100vw" />} />
 
-      <section aria-labelledby="library-h" className="grain">
+      <section aria-labelledby="library-h">
         <div className="wrap section">
           <h2 id="library-h" className="t-title mb-8 text-navy">The library</h2>
           <ResourceLibrary items={resources.map((r) => ({ ...r, size: fileSize(`downloads/${r.slug}.pdf`) }))} />
         </div>
       </section>
 
-      <section aria-labelledby="bill-h" className="bg-white">
+      <section aria-labelledby="bill-h" className="border-t border-navy">
         <div className="wrap section">
           <h2 id="bill-h" data-reveal="up" className="t-display mb-10 text-navy">How a bill becomes law</h2>
           <BillStepper />

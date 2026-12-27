@@ -5,7 +5,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { InterestForm } from "@/components/interest-form";
 import { MembershipForm } from "@/components/membership-form";
-import { Lines } from "@/components/page-opening";
+import { PageHead } from "@/components/page-opening";
 import { introduction } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
 import { site } from "@/content/site";
@@ -16,9 +16,9 @@ export const metadata: Metadata = pageMeta("Get Involved", "Step up and show up:
 
 /** The three choices the registration form offers. Say nothing here that the form and guidelines do not. */
 const ways = [
-  { name: "Member", text: "Apply to join the movement. Applications are processed under Project 2029's movement guidelines, so sending the form is not membership yet.", action: "Apply as a member", tone: "bg-navy text-parchment" },
-  { name: "Volunteer", text: "Offer your time. The form asks about your skills and when you are available.", action: "Offer to volunteer", tone: "bg-green text-white" },
-  { name: "Supporter", text: "Sign up as a supporter and tell us how you want to take part.", action: "Sign up as a supporter", tone: "bg-blue text-parchment" },
+  { name: "Member", text: "Apply to join the movement. Applications are processed under Project 2029's movement guidelines, so sending the form is not membership yet.", action: "Apply as a member" },
+  { name: "Volunteer", text: "Offer your time. The form asks about your skills and when you are available.", action: "Offer to volunteer" },
+  { name: "Supporter", text: "Sign up as a supporter and tell us how you want to take part.", action: "Sign up as a supporter" },
 ];
 
 const faqs = [
@@ -37,36 +37,35 @@ export default async function GetInvolved() {
   const showInterestForm = !demo || SHOW_DRAFTS;
   return (
     <>
-      <header className="on-dark overflow-hidden bg-red text-parchment">
-        <div className="wrap grid items-center gap-8 lg:grid-cols-12">
-          <div className="py-14 lg:col-span-8">
-            <p className="t-kicker">Get Involved</p>
-            <h1 className="t-shout mt-5"><Lines lines={["Step up.", "Show up."]} /></h1>
-            <p className="t-lead rise mt-7 max-w-xl text-white" style={{ "--d": "0.25s" } as React.CSSProperties}>Young Liberians, mentors and institutions each have a part. Choose yours.</p>
-            <a href="#register" className="btn btn-parchment rise mt-8" style={{ "--d": "0.35s" } as React.CSSProperties}>Join the movement <ArrowDown aria-hidden="true" size={16} /></a>
-          </div>
-          <figure className="mx-auto w-full max-w-sm self-end lg:col-span-4">
-            <Image src={illustrations.raisedHand.src} alt={illustrations.raisedHand.alt} priority sizes="(min-width: 64rem) 30vw, 24rem" className="h-auto w-full" />
-            <figcaption className="t-caption py-2 font-bold uppercase tracking-widest">Illustration</figcaption>
+      <PageHead kicker="Get Involved" title={["Step up.", "Show up."]} lead="Young Liberians, mentors and institutions each have a part. Choose yours."
+        figure={(
+          <figure className="mx-auto w-full max-w-xs">
+            <Image src={illustrations.raisedHand.src} alt={illustrations.raisedHand.alt} priority sizes="(min-width: 64rem) 22rem, 20rem" className="h-auto w-full" />
+            <figcaption className="t-caption py-2 font-bold uppercase tracking-widest text-stone">Illustration</figcaption>
           </figure>
-        </div>
-      </header>
+        )}>
+        <a href="#register" className="btn btn-red">Join the movement <ArrowDown aria-hidden="true" size={16} /></a>
+      </PageHead>
 
-      <section aria-labelledby="ways-h" className="wrap section">
-        <h2 id="ways-h" data-reveal="up" className="t-display text-navy">Three ways in.</h2>
-        <p className="t-lead mt-6 max-w-xl">One form covers all three. It is for people aged 18 or over.</p>
-        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+      <section aria-labelledby="ways-h" className="wrap section grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 id="ways-h" data-reveal="up" className="t-title text-navy lg:sticky lg:top-28">Three ways in.</h2>
+          <p className="t-lead mt-5">One form covers all three. It is for people aged 18 or over.</p>
+        </div>
+        <ul className="border-t border-navy lg:col-span-8">
           {ways.map((w, i) => (
-            <li key={w.name} data-reveal="up" style={{ "--d": `${i * 0.1}s` } as React.CSSProperties} className={`on-dark flex flex-col p-8 ${w.tone}`}>
-              <h3 className="t-title">{w.name}</h3>
-              <p className="t-lead mb-8 mt-4">{w.text}</p>
-              <a href="#register" className="link-arrow mt-auto self-start">{w.action} <ArrowDown aria-hidden="true" size={16} /></a>
+            <li key={w.name} data-reveal="up" style={{ "--d": `${i * 0.1}s` } as React.CSSProperties} className="grid gap-3 border-b border-navy py-8 md:grid-cols-[14rem_1fr]">
+              <h3 className="font-shout text-5xl uppercase leading-none text-navy">{w.name}</h3>
+              <div>
+                <p className="t-lead max-w-[46ch]">{w.text}</p>
+                <a href="#register" className="link-arrow mt-3 text-red">{w.action} <ArrowDown aria-hidden="true" size={16} /></a>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="register" aria-labelledby="register-h" className="grain">
+      <section id="register" aria-labelledby="register-h" className="border-t border-navy">
         <div className="wrap section max-w-5xl">
           <h2 id="register-h" className="t-display mb-8 text-navy">Register with us.</h2>
           <p className="t-lead">{introduction}</p>
@@ -76,7 +75,7 @@ export default async function GetInvolved() {
       </section>
 
       {showInterestForm && (
-        <section id="interest" aria-labelledby="interest-h" className="bg-parchment">
+        <section id="interest" aria-labelledby="interest-h" className="border-t border-navy">
           <div className="wrap section max-w-5xl">
             <h2 id="interest-h" className="t-title mb-10 text-navy">Or send a short note of interest.</h2>
             <InterestForm demo={demo} />
@@ -84,7 +83,7 @@ export default async function GetInvolved() {
         </section>
       )}
 
-      <section aria-labelledby="faq-h" className="bg-white">
+      <section aria-labelledby="faq-h" className="border-t border-navy">
         <div className="wrap section grid gap-10 lg:grid-cols-12">
           <h2 id="faq-h" className="t-title text-navy lg:col-span-4">Before you send it</h2>
           <div className="border-t-2 border-navy lg:col-span-8">

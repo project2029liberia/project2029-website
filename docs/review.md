@@ -20,6 +20,10 @@ The home page now opens with a six-chapter scroll story (something close to home
 
 Watch and Follow us are icon-only on phones; a Join button sits in the phone header; the story shows the current chapter, has larger tap areas and a scroll cue; breadcrumb links are 44px tall; the About section menu stays under the header.
 
+## Ledger redesign (27 December 2026)
+
+Every page now shares one layout: paper background, navy ink, red as the only accent, thin rules instead of colour slabs and cards, and an off-centre page opening (`PageHead`). The home, About and Pillars stories use native scrolling: on wide screens the words move and the picture holds; on phones the chapters stack. The empty-chair and 73-seat artwork are no longer used on page openings. This replaces the pinned, full-screen colour chapters described above.
+
 ## Motion
 
 Headline line reveals, a red curtain over hero art, staggered stripes, the chair ring, one-time scroll reveals, pillar hover and focus panel, image zoom, button states, page fade, reading progress and section highlighting. All movement is off under `prefers-reduced-motion`. Only content below the screen is hidden before reveal, so the page reads without JavaScript.

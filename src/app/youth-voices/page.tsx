@@ -2,7 +2,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Lines } from "@/components/page-opening";
+import { PageHead } from "@/components/page-opening";
 import { DraftBadge, StoryGrid } from "@/components/story-grid";
 import { VoiceStudio } from "@/components/voice-studio";
 import { illustrations } from "@/content/illustrations";
@@ -16,18 +16,12 @@ export default function YouthVoices() {
   const featured = stories.find((s) => s.featured);
   return (
     <>
-      <header className="on-dark overflow-hidden bg-red text-parchment">
-        <div className="wrap flex flex-col justify-between gap-10 py-14">
-          <p className="t-kicker">Youth Voices · Real people, with consent</p>
-          <h1 className="t-shout"><Lines lines={["Youth", "voices."]} /></h1>
-          <p className="t-statement rise max-w-2xl" style={{ "--d": "0.25s" } as React.CSSProperties}>What we see on our street is evidence. Say it, and be heard.</p>
-        </div>
-      </header>
+      <PageHead kicker="Youth Voices · Real people, with consent" title={["Youth", "voices."]} lead="What we see on our street is evidence. Say it, and be heard." />
 
       <section aria-labelledby="featured-h" className="wrap section">
         {featured ? (
           <article className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="bg-navy lg:col-span-7">
+            <div className="lg:col-span-7">
               <Image src={illustrations.studyCircle.src} alt="" priority sizes="(min-width: 64rem) 55vw, 100vw" className="h-auto w-full" />
             </div>
             <div className="lg:col-span-5">
@@ -52,7 +46,7 @@ export default function YouthVoices() {
       </section>
 
       {stories.length > 0 && (
-        <section aria-labelledby="all-h" className="bg-white">
+        <section aria-labelledby="all-h" className="border-t border-navy">
           <div className="wrap section">
             <h2 id="all-h" className="t-title mb-8 text-navy">All stories</h2>
             <StoryGrid stories={stories} />
@@ -60,7 +54,7 @@ export default function YouthVoices() {
         </section>
       )}
 
-      <section aria-labelledby="studio-h" className="on-dark bg-green text-white">
+      <section aria-labelledby="studio-h" className="on-dark bg-navy text-parchment">
         <div className="wrap section">
           <h2 id="studio-h" data-reveal="up" className="t-display text-parchment">Put it in your words.</h2>
           <p className="t-lead mb-10 mt-5 max-w-xl">Two hundred characters. One problem, one thing that would help. Draft it here and share it yourself.</p>
@@ -69,10 +63,10 @@ export default function YouthVoices() {
       </section>
 
       <section aria-labelledby="consent-h" className="wrap section grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-4"><ShieldCheck aria-hidden="true" size={48} className="text-green" /><h2 id="consent-h" className="t-title mt-4 text-navy">Our promise</h2></div>
+        <div className="lg:col-span-4"><ShieldCheck aria-hidden="true" size={48} className="text-red" /><h2 id="consent-h" className="t-title mt-4 text-navy">Our promise</h2></div>
         <ul className="lg:col-span-8">
           {["Your words and picture appear only with your recorded consent.", "Anyone under 18 also needs a guardian's consent.", "We talk about policies and institutions, not individuals.", "No candidate or party messages."].map((t) => (
-            <li key={t} className="t-statement border-t-2 border-navy py-5 text-navy">{t}</li>
+            <li key={t} className="t-statement border-t border-navy py-5 text-navy">{t}</li>
           ))}
         </ul>
       </section>

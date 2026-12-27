@@ -22,7 +22,7 @@ export const pillars: Pillar[] = [
     idea: "Discover the next generation of legislative leaders.",
     detail: "Identify emerging young Liberians across all 15 counties and the diaspora who demonstrate leadership potential, community engagement, and an interest in public service.",
     activities: ["Community outreach", "Leadership mapping", "Open expressions of interest", "County-level engagement"],
-    tone: "navy", art: "emptySeat", related: ["vet", "prepare", "elect"], resources: ["who-can-stand", "legislature-at-a-glance"],
+    tone: "navy", art: "raisedHand", related: ["vet", "prepare", "elect"], resources: ["who-can-stand", "legislature-at-a-glance"],
   },
   {
     slug: "vet", number: "02", title: "Vet",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-opening";
 import { ContactOptions } from "@/components/contact-options";
 import { CONTACT_EMAIL } from "@/lib/env";
 import { pageMeta } from "@/lib/seo";
@@ -7,10 +8,12 @@ export const metadata: Metadata = pageMeta("Privacy notice", "What this website 
 
 export default function Privacy() {
   return (
-    <div className="wrap section max-w-3xl">
-      <h1 className="t-title text-navy">Privacy notice</h1>
-      <p className="mt-4 inline-block border-2 border-stone px-3 py-1 text-sm font-semibold text-stone">Draft · needs legal review before launch</p>
-      <div className="prose-civic mt-8">
+    <>
+      <PageHead title={["Privacy notice"]} lead="What this website collects and why.">
+        <p className="inline-block border border-stone px-3 py-1 text-sm font-semibold text-stone">Draft · needs legal review before launch</p>
+      </PageHead>
+      <div className="wrap section">
+      <div className="prose-civic max-w-2xl lg:ml-[25%]">
         <h2>The registration form</h2>
         <p>The membership, volunteer and supporter form on the Get Involved page is a Google Form. It asks for your name, email address, phone and WhatsApp numbers, counties of origin and residence, occupation, how you want to take part, your skills and availability, and related consents.</p>
         <p>Project 2029 uses your answers for registration, communication and organisational administration. Google processes them as the provider of the form, under its own privacy policy, and may set its own cookies when the form loads.</p>
@@ -23,6 +26,7 @@ export default function Privacy() {
         <p>You may ask to see, correct or delete what you sent. Write to <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
         <ContactOptions email={CONTACT_EMAIL} />
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -25,14 +25,14 @@ export default function About() {
       <AboutStory />
       <SectionNav items={sections} />
 
-      <section id="mission" aria-labelledby="mission-h" className="bg-parchment">
+      <section id="mission" aria-labelledby="mission-h">
         <div className="wrap section">
           <h2 id="mission-h" data-reveal="up" className="t-title text-navy">Mission, vision and purpose</h2>
-          <dl className="mt-12 grid gap-10 lg:grid-cols-3">
+          <dl className="mt-12 border-t border-navy">
             {statements.map(([term, text]) => (
-              <div key={term} data-reveal="up" className="border-t-4 border-navy pt-5">
-                <dt className="t-kicker text-red">{term}</dt>
-                <dd className="t-lead mt-4">{text}</dd>
+              <div key={term} data-reveal="up" className="grid gap-3 border-b border-navy py-8 lg:grid-cols-12">
+                <dt className="t-subhead text-red lg:col-span-4">{term}</dt>
+                <dd className="t-lead max-w-[52ch] lg:col-span-8">{text}</dd>
               </div>
             ))}
           </dl>
@@ -40,12 +40,12 @@ export default function About() {
         </div>
       </section>
 
-      <section id="values" aria-labelledby="values-h" className="bg-white">
+      <section id="values" aria-labelledby="values-h" className="border-t border-navy">
         <div className="wrap section">
           <h2 id="values-h" data-reveal="up" className="t-title text-navy">Our core values</h2>
-          <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
             {coreValues.map(([name, text]) => (
-              <li key={name} data-reveal="up" className="border-t-2 border-navy pt-5">
+              <li key={name} data-reveal="up" className="border-t border-navy pt-5">
                 <h3 className="t-subhead flex items-center gap-3 text-navy"><Star className="size-5 flex-none text-red" />{name}</h3>
                 <p className="mt-3">{text}</p>
               </li>
@@ -54,7 +54,7 @@ export default function About() {
         </div>
       </section>
 
-      <section id="handover" aria-labelledby="handover-h" className="bg-white">
+      <section id="handover" aria-labelledby="handover-h" className="border-t border-navy">
         <div className="wrap section grid items-center gap-14 lg:grid-cols-2">
           <div>
             <h2 id="handover-h" data-reveal="up" className="t-title text-navy">Two hands, one baton</h2>
@@ -65,7 +65,7 @@ export default function About() {
               ))}
             </ul>
           </div>
-          <div className="flex items-center justify-center bg-parchment p-12 md:p-20">
+          <div className="flex items-center justify-center border border-navy bg-white p-12 md:p-20">
             <Logo variant="stacked-light" className="h-auto w-64 max-w-full" />
           </div>
         </div>
@@ -99,26 +99,26 @@ export default function About() {
         </ol>
       </section>
 
-      <section id="non-partisan" aria-labelledby="np-h" className="on-dark bg-red text-white">
+      <section id="non-partisan" aria-labelledby="np-h" className="border-t border-navy">
         <div className="wrap section grid gap-12 lg:grid-cols-2">
-          <h2 id="np-h" data-reveal="up" className="t-display text-parchment">How we stay independent.</h2>
+          <h2 id="np-h" data-reveal="up" className="t-display text-navy">How we stay independent.</h2>
           <div>
             <p className="t-statement">{site.nonPartisan}</p>
             <ul className="mt-8">
               {["We never name, picture or caricature an official, candidate or party.", "We never publish a figure we cannot source.", "We never publish a person's photograph without recorded consent."].map((t) => (
-                <li key={t} className="flex gap-3 border-t border-white/40 py-4"><X aria-hidden="true" className="mt-0.5 flex-none" />{t}</li>
+                <li key={t} className="flex gap-3 border-t border-navy py-4"><X aria-hidden="true" className="mt-0.5 flex-none text-red" />{t}</li>
               ))}
             </ul>
             <h3 className="t-subhead mt-10">Our proposed public commitments</h3>
             <dl className="mt-4">
               {commitments.map(([name, text]) => (
-                <div key={name} className="border-t border-white/40 py-3">
+                <div key={name} className="border-t border-navy py-3">
                   <dt className="inline font-bold">{name}: </dt>
                   <dd className="inline">{text}</dd>
                 </div>
               ))}
             </dl>
-            <Link href="/pillars" className="btn btn-parchment mt-8">Explore our pillars <ArrowRight aria-hidden="true" size={16} /></Link>
+            <Link href="/pillars" className="btn btn-navy mt-8">Explore our pillars <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
         </div>
       </section>

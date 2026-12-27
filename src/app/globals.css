@@ -24,7 +24,7 @@
 }
 
 @layer base {
-  [aria-label="On this page"] ~ section { scroll-margin-top: 3.5rem; }
+  [aria-label="On this page"] ~ section, #mission, #how, #all-pillars { scroll-margin-top: 3.5rem; }
   html { background: var(--color-parchment); color: var(--color-ink); scroll-padding-top: 6rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
@@ -57,17 +57,18 @@
     min-height: 3.25rem; padding: 0.75rem 1.6rem; border: 2px solid var(--btn-edge, currentColor);
     background: var(--btn-bg, transparent); color: var(--btn-fg, currentColor); cursor: pointer;
     font-family: var(--font-statement); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: center;
-    transition: background-color 0.25s, color 0.25s, box-shadow 0.25s var(--ease-out-soft), translate 0.25s var(--ease-out-soft);
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, translate 0.2s var(--ease-out-soft);
   }
   .btn svg { transition: translate 0.25s var(--ease-out-soft); flex: none; }
-  .btn:hover { box-shadow: 5px 5px 0 var(--btn-shadow, var(--color-navy)); translate: -2px -2px; }
+  .btn:hover { --btn-bg: var(--color-navy); --btn-fg: var(--color-parchment); border-color: var(--color-navy); }
   .btn:hover svg { translate: 4px 0; }
-  .btn:active { box-shadow: 0 0 0 var(--btn-shadow, var(--color-navy)); translate: 0 0; }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; translate: 0 0; }
+  .btn:active { translate: 0 1px; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; translate: 0 0; }
   .btn-red { --btn-bg: var(--color-red); --btn-fg: var(--color-white); --btn-edge: var(--color-red); }
   .btn-navy { --btn-bg: var(--color-navy); --btn-fg: var(--color-parchment); --btn-edge: var(--color-navy); --btn-shadow: var(--color-red); }
   .btn-parchment { --btn-bg: var(--color-parchment); --btn-fg: var(--color-navy); --btn-edge: var(--color-parchment); --btn-shadow: var(--color-ink); }
-  .btn-line { --btn-shadow: var(--color-gold); }
+  .on-dark .btn:hover, .btn-navy:hover { --btn-bg: var(--color-parchment); --btn-fg: var(--color-navy); border-color: var(--color-parchment); }
+  :not(.on-dark) > .btn-navy:hover { --btn-bg: var(--color-red); --btn-fg: var(--color-white); border-color: var(--color-red); }
 
   .link-arrow { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
   .link-arrow svg { transition: translate 0.25s var(--ease-out-soft); }
@@ -159,60 +160,38 @@ details[open] .faq-icon { rotate: 45deg; }
 
 
 /*
- * The home page story. By default the scenes stack and read as an ordinary page.
- * With scripting and motion, they pin, and each one rises over the last as you scroll.
+ * The story. Chapters stack as an ordinary page. On wide screens with scripting,
+ * the words scroll in the left column while the picture for that chapter holds on the right.
  */
-.story { --story-title: clamp(2.75rem, 11vw, 6.5rem); }
-.story-scene { position: relative; }
-.story-grid { display: flex; flex-direction: column; gap: 2rem; padding-block: 3.5rem; }
+.story { --story-title: clamp(3rem, 12vw, 6rem); border-bottom: 1px solid var(--color-navy); }
+.story-tabs { position: sticky; top: 4.5rem; z-index: 20; display: flex; overflow-x: auto; scrollbar-width: none; background: var(--color-parchment); border-bottom: 1px solid var(--color-navy); padding-inline: max(0.5rem, calc((100% - 90rem) / 2 + clamp(1.25rem, 4vw, 4rem) - 0.75rem)); }
+.story-tabs button { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 3rem; padding-inline: 0.75rem; border-bottom: 3px solid transparent; color: var(--color-navy); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.story-tabs button > span { color: var(--color-stone); }
+.story-tabs button[aria-current="step"] { border-bottom-color: var(--color-red); }
+.story-tabs button[aria-current="step"] > span { color: var(--color-red); }
+.story-body { position: relative; }
+.story-scene { display: flex; flex-direction: column; gap: 2.5rem; padding-block: 3rem 4rem; }
+.story-scene + .story-scene { border-top: 1px solid var(--color-navy); }
 .story-frame { display: flex; justify-content: center; padding-bottom: 1.75rem; }
-.story-picture { width: min(100%, 32rem, 70svh * var(--ratio)); aspect-ratio: var(--ratio); }
-.story-track, .story-label, .story-cue { display: none; }
-@media (min-width: 64rem) {
-  .story { --story-title: clamp(4rem, min(7.4vw, 12.5svh), 8rem); }
-  .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4rem; }
-  .story-flip > .story-art { order: -1; }
-}
-
-/* Keep in step with PINNED in story-scroll.tsx. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
-  .story { height: calc(100svh - 4.5rem + (var(--scenes) - 1) * 110svh); }
-  .story-stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); overflow: hidden; }
-  .story-scene { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--e, 0)) * 100%) 0 0 0); }
-  .story-scene:first-child { --e: 1; }
-  .story-grid { height: 100%; padding-block: 4rem 5.25rem; }
-  /* At the very top the preview strip and tall header push the stage down, so the opening keeps clear. */
-  .story-scene:first-child .story-grid { padding-bottom: 9.5rem; }
-  /* Words and picture arrive just behind their own colour field. */
-  .story-words { translate: 0 calc((1 - var(--e, 0)) * 3rem); }
-  .story-art { display: flex; flex-direction: column; align-self: stretch; min-height: 0; translate: 0 calc((1 - var(--e, 0)) * 9rem); }
+.story-picture { width: min(100%, 30rem, 46svh * var(--ratio)); aspect-ratio: var(--ratio); }
+/* On narrow screens the headline comes before its picture. */
+@media (max-width: 63.99rem) { .story-art { order: 1; } }
+@media (min-width: 64rem) and (scripting: enabled) {
+  .story { --story-title: clamp(3.5rem, min(6.2vw, 10svh), 7rem); }
+  .story-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; }
+  .story-scene { display: contents; }
+  .story-words { grid-column: 1; grid-row: var(--row); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: calc(100svh - 15rem); padding-block: 2rem; }
+  /* Shorter than the screen, so the next chapter shows below and invites the scroll. The last one gives the picture room to stay. */
+  .story-scene:last-of-type .story-words { min-height: calc(100svh - 7.5rem); padding-bottom: 6rem; }
+  .story-scene + .story-scene .story-words { border-top: 1px solid var(--color-navy); }
+  .story-art { grid-column: 2; grid-row: 1 / span var(--scenes); position: sticky; top: 7.5rem; align-self: start; display: flex; height: calc(100svh - 7.5rem); padding-block: 2.5rem 4rem; opacity: 0; pointer-events: none; }
+  .story-art[data-on] { opacity: 1; pointer-events: auto; }
   .story-frame { flex: 1; min-height: 0; align-items: center; container-type: size; }
   .story-picture { width: min(100cqw, 100cqh * var(--ratio)); }
-  /* A gold edge leads each chapter up over the last. */
-  .story-scene:not(:first-child)::before { content: ""; position: absolute; z-index: 1; inset-inline: 0; top: calc((1 - var(--e, 0)) * 100%); height: 4px; background: var(--color-gold); opacity: calc((1 - var(--e, 0)) * 20); }
-  .story-scene:first-child { --story-title: clamp(2.5rem, min(10vw, 6.2svh), 5rem); }
-  .story-track { position: absolute; z-index: 10; top: 0.75rem; left: 50%; translate: -50% 0; display: flex; width: min(22rem, 80%); padding-inline: 0.5rem; background: var(--color-ink); border-radius: 99px; }
-  .story-track button { position: relative; flex: 1; height: 1.5rem; cursor: pointer; }
-  /* The bar stays slim; the tap area around each dot is thumb sized. */
-  .story-track button::before { content: ""; position: absolute; inset: -0.625rem 0; }
-  .story-label, .story-cue { position: absolute; z-index: 10; left: 50%; translate: -50% 0; white-space: nowrap; background: var(--color-ink); color: var(--color-parchment); border-radius: 99px; }
-  .story-label { display: block; top: 2.5rem; padding: 0.15rem 0.75rem; font-size: 0.65rem; }
-  /* Only on the opening, above the fold even with the preview strip showing. */
-  .story-cue { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding-inline: 1.1rem; bottom: 4.25rem; cursor: pointer; }
-  .story:not([data-scene="0"]) .story-cue { visibility: hidden; }
-  .story-track button::after { content: ""; position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; translate: -50% -50%; border-radius: 99px; background: var(--color-parchment); }
-  .story-baton { position: absolute; z-index: 1; pointer-events: none; top: 50%; width: 2rem; height: 0.6rem; border-radius: 99px; background: var(--color-gold); translate: -50% -50%;
-    left: calc(0.5rem + (100% - 1rem) * (1 / var(--scenes) / 2 + var(--s, 0) * (1 - 1 / var(--scenes)))); }
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (max-width: 63.99rem) {
-  .story { --story-title: clamp(2.5rem, min(11.5vw, 7svh), 5rem); }
-  .story-grid { gap: 1rem; padding-block: 4rem 4.75rem; }
-  .story-art { flex: 1; order: -1; }
-  .story-extra { display: none; }
-  .story-scene:first-child .story-grid { padding-bottom: 8rem; }
-  .story-cue { bottom: 3.5rem; }
-  .story-words .t-lead { margin-top: 0.75rem; font-size: 1.05rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .story-art { transition: opacity 0.45s var(--ease-out-soft), translate 0.6s var(--ease-out-soft); }
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (min-width: 64rem) {
-  .story-scene:first-child { --story-title: clamp(3.5rem, min(6.4vw, 10.5svh), 7rem); }
+@media (min-width: 64rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .story-art:not([data-on]) { translate: 0 1.5rem; }
 }

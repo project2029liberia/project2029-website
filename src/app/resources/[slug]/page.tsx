@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DownloadButton } from "@/components/download-button";
-import { Breadcrumbs, Lines } from "@/components/page-opening";
+import { PageHead } from "@/components/page-opening";
 import { ReadingProgress } from "@/components/reading-progress";
 import { Share } from "@/components/share";
 import { SourceLine } from "@/components/source-line";
@@ -27,15 +27,9 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
   return (
     <>
       <ReadingProgress target="article" />
-      <header className="on-dark bg-navy text-parchment">
-        <div className="wrap py-10">
-          <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: resource.title }]} />
-          <p className="t-kicker mt-12 text-gold">{resource.type}</p>
-          <h1 className="t-display mt-4 max-w-[16ch]"><Lines lines={[resource.title]} /></h1>
-          <p className="t-lead mt-6 max-w-2xl">{resource.description}</p>
-          {resource.status === "sourced" && <p className="t-caption mt-6 inline-block border border-parchment/60 px-3 py-1.5">Prepared from published sources · awaiting Project 2029 approval</p>}
-        </div>
-      </header>
+      <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: resource.title }]} kicker={resource.type} title={[resource.title]} lead={resource.description}>
+        {resource.status === "sourced" && <p className="t-caption inline-block border border-navy px-3 py-1.5 text-navy">Prepared from published sources · awaiting Project 2029 approval</p>}
+      </PageHead>
 
       <div className="wrap section grid gap-14 lg:grid-cols-12">
         <article id="article" className="prose-civic lg:col-span-7">
