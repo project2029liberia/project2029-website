@@ -59,7 +59,8 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link href="/get-involved" className="btn btn-red !px-3 max-[23rem]:!hidden sm:!hidden">Join</Link>
           <Link href="/get-involved" aria-current={isActive(pathname, "/get-involved") ? "page" : undefined} className="btn btn-red hidden sm:inline-flex">
             Get Involved <ArrowRight aria-hidden="true" size={16} />
           </Link>

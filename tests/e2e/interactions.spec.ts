@@ -135,3 +135,14 @@ test("pillar story reaches each pillar and links to it", async ({ page }) => {
   await story.getByRole("link", { name: "Open the Account pillar" }).click();
   await expect(page).toHaveURL("/pillars/account");
 });
+
+test("story says where you are and how to go on", async ({ page }) => {
+  await page.goto("/");
+  const story = page.getByRole("region", { name: "The story" });
+  const cue = story.getByRole("button", { name: "Scroll" });
+  await expect(cue).toBeInViewport();
+  await cue.click();
+  await expect(story).toHaveAttribute("data-scene", "1", { timeout: 8000 });
+  await expect(story.getByRole("button", { name: "Voice" })).toHaveAttribute("aria-current", "step");
+  await expect(cue).toBeHidden();
+});

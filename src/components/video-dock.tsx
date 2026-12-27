@@ -95,9 +95,9 @@ export function VideoDock() {
     <aside aria-label="Latest videos" className="no-print fixed bottom-3 left-3 z-30" onKeyDown={(e) => e.key === "Escape" && open && toggle(false)}>
       {!open ? (
         <button ref={opener} type="button" aria-expanded="false" onClick={() => toggle(true)}
-          className="on-dark flex min-h-12 items-center gap-2.5 border-2 border-gold bg-navy py-2 pl-2 pr-4 text-parchment shadow-lg">
+          className="on-dark flex min-h-12 items-center gap-2.5 border-2 border-gold bg-navy p-2 text-parchment shadow-lg sm:pr-4">
           <span className="flex size-8 items-center justify-center rounded-full bg-red text-white"><Play aria-hidden="true" size={14} fill="currentColor" /></span>
-          <span className="t-kicker">Watch</span>
+          <span className="t-kicker max-sm:sr-only">Watch</span>
         </button>
       ) : (
         <div style={{ width: `min(${width}px, calc(100vw - 1.5rem))` }}

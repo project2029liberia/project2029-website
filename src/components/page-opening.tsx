@@ -18,7 +18,7 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-2">
             {i > 0 && <ChevronRight aria-hidden="true" size={14} />}
-            {item.href ? <Link href={item.href} className="inline-flex min-h-8 items-center underline underline-offset-4">{item.label}</Link> : <span aria-current="page">{item.label}</span>}
+            {item.href ? <Link href={item.href} className="inline-flex min-h-11 items-center underline underline-offset-4">{item.label}</Link> : <span aria-current="page">{item.label}</span>}
           </li>
         ))}
       </ol>

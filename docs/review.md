@@ -16,6 +16,10 @@ The original export was not modified.
 
 The home page now opens with a six-chapter scroll story (something close to home, a voice, learning, preparing, the handover, your turn) in place of the empty-chair opening and seat question. Scenes pin and rise over one another with a baton marker showing progress. With reduced motion, no JavaScript or a very short screen they stack as ordinary sections. No new pictures or video. About and Our Pillars open the same way.
 
+## Usability pass (27 December 2026)
+
+Watch and Follow us are icon-only on phones; a Join button sits in the phone header; the story shows the current chapter, has larger tap areas and a scroll cue; breadcrumb links are 44px tall; the About section menu stays under the header.
+
 ## Motion
 
 Headline line reveals, a red curtain over hero art, staggered stripes, the chair ring, one-time scroll reveals, pillar hover and focus panel, image zoom, button states, page fade, reading progress and section highlighting. All movement is off under `prefers-reduced-motion`. Only content below the screen is hidden before reveal, so the page reads without JavaScript.

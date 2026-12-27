@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /** The same condition as the pinned layout in globals.css. Otherwise the scenes simply stack. */
 const PINNED = "(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem)";
@@ -10,6 +11,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 export function StoryScroll({ chapters, children }: { chapters: string[]; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const last = chapters.length - 1;
+  const [current, setCurrent] = useState(0);
 
   /** Scroll so that scene i is settled on screen. */
   const go = (i: number, behavior: ScrollBehavior = "smooth") => {
@@ -43,6 +45,7 @@ export function StoryScroll({ chapters, children }: { chapters: string[]; childr
         el.style.setProperty("--s", (shown / last).toFixed(4));
         scenes.forEach((scene, i) => scene.style.setProperty("--e", i ? clamp(shown - i + 1).toFixed(4) : "1"));
         el.dataset.scene = String(Math.round(shown));
+        setCurrent(Math.round(shown));
       }
       frame = requestAnimationFrame(tick);
     };
@@ -79,11 +82,15 @@ export function StoryScroll({ chapters, children }: { chapters: string[]; childr
         <nav aria-label="Story chapters" className="story-track">
           <span aria-hidden="true" className="story-baton" />
           {chapters.map((name, i) => (
-            <button key={name} type="button" onClick={() => go(i)}>
+            <button key={name} type="button" aria-current={i === current ? "step" : undefined} onClick={() => go(i)}>
               <span className="sr-only">{name}</span>
             </button>
           ))}
         </nav>
+        <p aria-hidden="true" className="story-label t-kicker">{current + 1} / {chapters.length} · {chapters[current]}</p>
+        <button type="button" className="story-cue t-kicker" onClick={() => go(1)}>
+          Scroll <ChevronDown aria-hidden="true" size={16} />
+        </button>
       </div>
     </section>
   );

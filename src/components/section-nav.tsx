@@ -17,7 +17,7 @@ export function SectionNav({ items }: { items: { id: string; label: string }[] }
   }, [items]);
 
   return (
-    <nav aria-label="On this page" className="no-print border-y-2 border-navy bg-white">
+    <nav aria-label="On this page" className="no-print sticky top-[4.5rem] z-20 border-y-2 border-navy bg-white">
       <ul className="wrap flex gap-6 overflow-x-auto">
         {items.map((item) => (
           <li key={item.id} className="flex-none">
