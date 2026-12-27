@@ -5,8 +5,8 @@ import { FuelGauge } from "./art";
 import { Lines } from "./page-opening";
 
 /** One chapter. The first one (index 0) carries the page's h1. */
-export function Scene({ index, kicker, art, className, lines, children }: {
-  index: number; kicker: string; art: Illustration; className: string; lines: string[]; children: ReactNode;
+export function Scene({ index, kicker, art, className, lines, imgClassName = "", children }: {
+  index: number; kicker: string; art: Illustration; className: string; lines: string[]; imgClassName?: string; children: ReactNode;
 }) {
   const lead = index === 0;
   const id = `story-${index}`;
@@ -24,7 +24,7 @@ export function Scene({ index, kicker, art, className, lines, children }: {
         <figure className="story-art">
           <div className="story-frame">
             <div className="story-picture relative" style={{ "--ratio": art.src.width / art.src.height } as CSSProperties}>
-              <Image src={art.src} alt={art.alt} fill sizes="(min-width: 64rem) 45vw, 92vw" priority={lead} className="object-contain" />
+              <Image src={art.src} alt={art.alt} fill sizes="(min-width: 64rem) 45vw, 92vw" priority={lead} className={`object-contain ${imgClassName}`} />
               {art.id === "everyday-costs" && <FuelGauge />}
               <figcaption className="t-caption absolute inset-x-0 top-full pt-1 text-center font-bold uppercase tracking-widest">Illustration</figcaption>
             </div>

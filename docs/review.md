@@ -14,7 +14,7 @@ The original export was not modified.
 
 ## Home page story (27 December 2026)
 
-The home page now opens with a six-chapter scroll story (something close to home, a voice, learning, preparing, the handover, your turn) in place of the empty-chair opening and seat question. Scenes pin and rise over one another with a baton marker showing progress. With reduced motion, no JavaScript or a very short screen they stack as ordinary sections. No new pictures or video.
+The home page now opens with a six-chapter scroll story (something close to home, a voice, learning, preparing, the handover, your turn) in place of the empty-chair opening and seat question. Scenes pin and rise over one another with a baton marker showing progress. With reduced motion, no JavaScript or a very short screen they stack as ordinary sections. No new pictures or video. About and Our Pillars open the same way.
 
 ## Motion
 

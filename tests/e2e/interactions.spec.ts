@@ -126,3 +126,12 @@ test("about story advances by chapter and skips to the mission", async ({ page }
   await story.getByRole("link", { name: "Find your part" }).click();
   await expect(page.getByRole("heading", { name: "Every generation has a part." })).toBeInViewport();
 });
+
+test("pillar story reaches each pillar and links to it", async ({ page }) => {
+  await page.goto("/pillars");
+  const story = page.getByRole("region", { name: "The story" });
+  await story.getByRole("button", { name: "Account" }).click();
+  await expect(story).toHaveAttribute("data-scene", "5", { timeout: 8000 });
+  await story.getByRole("link", { name: "Open the Account pillar" }).click();
+  await expect(page).toHaveURL("/pillars/account");
+});
