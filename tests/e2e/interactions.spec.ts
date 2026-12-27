@@ -117,3 +117,12 @@ test("home story advances with scrolling, rewinds, and jumps by chapter", async 
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(story).toHaveAttribute("data-scene", "0", { timeout: 8000 });
 });
+
+test("about story advances by chapter and skips to the mission", async ({ page }) => {
+  await page.goto("/about");
+  const story = page.getByRole("region", { name: "The story" });
+  await story.getByRole("button", { name: "Your part" }).click();
+  await expect(story).toHaveAttribute("data-scene", "5", { timeout: 8000 });
+  await story.getByRole("link", { name: "Find your part" }).click();
+  await expect(page.getByRole("heading", { name: "Every generation has a part." })).toBeInViewport();
+});

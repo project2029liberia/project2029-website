@@ -1,19 +1,16 @@
 import { ArrowRight, X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Art } from "@/components/art";
-import { Logo, Marker, Star } from "@/components/brand";
-import { Lines } from "@/components/page-opening";
+import { AboutStory } from "@/components/about-story";
+import { Logo, Star } from "@/components/brand";
 import { SectionNav } from "@/components/section-nav";
-import { commitments, coreValues, positioningMore, statements, yollaiRole } from "@/content/identity";
-import { illustrations } from "@/content/illustrations";
+import { commitments, coreValues, statements, yollaiRole } from "@/content/identity";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta("About Project 2029", "Who we are, why we exist, how we relate to YOLLAI and why we stay non-partisan.", "/about");
 
 const sections = [
-  { id: "purpose", label: "Why" },
   { id: "mission", label: "Mission" },
   { id: "values", label: "Values" },
   { id: "handover", label: "The handover" },
@@ -25,26 +22,8 @@ const sections = [
 export default function About() {
   return (
     <>
-      <header className="grain">
-        <div className="wrap pb-16 pt-14">
-          <p className="t-kicker text-red">About Project 2029</p>
-          <h1 className="t-shout mt-6 text-navy"><Lines lines={["Who", "we are."]} /></h1>
-          <div className="mt-10 grid gap-8 lg:grid-cols-12">
-            <p className="t-statement rise lg:col-span-8 lg:col-start-5" style={{ "--d": "0.25s" } as React.CSSProperties}>{site.description}</p>
-            <p className="t-lead lg:col-span-8 lg:col-start-5">{positioningMore}</p>
-          </div>
-        </div>
-      </header>
+      <AboutStory />
       <SectionNav items={sections} />
-
-      <section id="purpose" aria-labelledby="purpose-h" className="wrap section grid gap-10 lg:grid-cols-12">
-        <h2 id="purpose-h" data-reveal="up" className="t-display text-navy lg:col-span-6">Ready before the day <Marker>comes.</Marker></h2>
-        <div data-reveal="up" className="space-y-5 lg:col-span-5 lg:col-start-8">
-          <p className="t-lead">Legislative leadership is work: reading bills, weighing budgets, listening to a district and answering to it.</p>
-          <p>Project 2029 exists to help young Liberians get ready for that work, and to make the case that they should be considered for it. We build civic knowledge, connect generations and speak to institutions about open, fair processes.</p>
-          <p>We talk about policies and institutions, never about individual officials.</p>
-        </div>
-      </section>
 
       <section id="mission" aria-labelledby="mission-h" className="bg-parchment">
         <div className="wrap section">
@@ -90,9 +69,6 @@ export default function About() {
             <Logo variant="stacked-light" className="h-auto w-64 max-w-full" />
           </div>
         </div>
-        <div className="wrap pb-[clamp(4rem,9vw,8.5rem)]">
-          <Art art={illustrations.handover} sizes="(min-width: 90rem) 82rem, 100vw" />
-        </div>
       </section>
 
       <section id="yollai" aria-labelledby="yollai-h" className="on-dark bg-navy text-parchment">
@@ -125,7 +101,7 @@ export default function About() {
 
       <section id="non-partisan" aria-labelledby="np-h" className="on-dark bg-red text-white">
         <div className="wrap section grid gap-12 lg:grid-cols-2">
-          <h2 id="np-h" data-reveal="up" className="t-display text-parchment">No party. No candidate.</h2>
+          <h2 id="np-h" data-reveal="up" className="t-display text-parchment">How we stay independent.</h2>
           <div>
             <p className="t-statement">{site.nonPartisan}</p>
             <ul className="mt-8">
