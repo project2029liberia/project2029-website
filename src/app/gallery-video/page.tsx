@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMeta("Gallery & Video", "Project 2029's vi
 export default function GalleryVideo() {
   return (
     <>
-      <PageHead kicker="Gallery & Video" title={["Look", <span key="c" className="text-red">closer.</span>]} lead="Pictures carry the message. Nothing plays until you ask it to." />
+      <PageHead tone="ink" kicker="Gallery & Video" title={["Look", <span key="c" className="text-gold">closer.</span>]} lead="Pictures carry the message. Nothing plays until you ask it to." />
       <Gallery videos={visibleVideos()} photos={photos} />
     </>
   );

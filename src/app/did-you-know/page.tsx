@@ -2,6 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FactCards } from "@/components/fact-cards";
+import { toneClass } from "@/content/pillars";
 import { PageHead } from "@/components/page-opening";
 import { SourceLine } from "@/components/source-line";
 import { facts } from "@/content/facts";
@@ -14,15 +15,15 @@ const actions = ["Check a figure before you repeat it.", "Read Articles 29 to 49
 export default function DidYouKnow() {
   return (
     <>
-      <PageHead crumbs={[{ href: "/", label: "Home" }, { label: "Did You Know?" }]} title={["Did You Know?"]} lead="Facts that make the case." />
+      <PageHead tone="navy" crumbs={[{ href: "/", label: "Home" }, { label: "Did You Know?" }]} title={["Did You Know?"]} lead="Facts that make the case." />
 
-      <section aria-label="Sourced figures" className="border-b border-navy">
-        <ul className="wrap">
-          {facts.map((f) => (
-            <li key={f.id} className="grid items-baseline gap-x-10 gap-y-2 border-navy py-8 [&+li]:border-t md:grid-cols-12">
-              <p className="font-shout text-[clamp(5rem,11vw,9rem)] leading-none tabular-nums text-red md:col-span-3">{f.figure}</p>
-              <p className="t-statement text-navy md:col-span-5">{f.label}</p>
-              <SourceLine source={f.source} locator={f.locator} className="text-stone md:col-span-4" />
+      <section aria-label="Sourced figures">
+        <ul className="grid md:grid-cols-2">
+          {facts.map((f, i) => (
+            <li key={f.id} className={`${toneClass[(["red", "gold", "green", "blue"] as const)[i % 4]!]} flex flex-col items-start gap-3 p-[clamp(1.5rem,5vw,5rem)]`}>
+              <p className="font-shout text-[clamp(9rem,24vw,22rem)] leading-[0.85] tabular-nums">{f.figure}</p>
+              <p className="t-statement">{f.label}</p>
+              <SourceLine source={f.source} locator={f.locator} />
             </li>
           ))}
         </ul>

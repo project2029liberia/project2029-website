@@ -5,6 +5,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { InterestForm } from "@/components/interest-form";
 import { MembershipForm } from "@/components/membership-form";
+import { toneClass } from "@/content/pillars";
 import { PageHead } from "@/components/page-opening";
 import { introduction } from "@/content/identity";
 import { illustrations } from "@/content/illustrations";
@@ -37,28 +38,30 @@ export default async function GetInvolved() {
   const showInterestForm = !demo || SHOW_DRAFTS;
   return (
     <>
-      <PageHead kicker="Get Involved" title={["Step up.", "Show up."]} lead="Young Liberians, mentors and institutions each have a part. Choose yours."
+      <PageHead tone="red" kicker="Get Involved" title={["Step up.", "Show up."]} lead="Young Liberians, mentors and institutions each have a part. Choose yours."
         figure={(
-          <figure className="mx-auto w-full max-w-xs">
+          <figure className="mx-auto w-full max-w-xs rotate-2">
             <Image src={illustrations.raisedHand.src} alt={illustrations.raisedHand.alt} priority sizes="(min-width: 64rem) 22rem, 20rem" className="h-auto w-full" />
-            <figcaption className="t-caption py-2 font-bold uppercase tracking-widest text-stone">Illustration</figcaption>
+            <figcaption className="t-caption py-2 font-bold uppercase tracking-widest ">Illustration</figcaption>
           </figure>
         )}>
-        <a href="#register" className="btn btn-red">Join the movement <ArrowDown aria-hidden="true" size={16} /></a>
+        <a href="#register" className="btn btn-tone">Join the movement <ArrowDown aria-hidden="true" size={16} /></a>
       </PageHead>
 
-      <section aria-labelledby="ways-h" className="wrap section grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 id="ways-h" data-reveal="up" className="t-title text-navy lg:sticky lg:top-28">Three ways in.</h2>
-          <p className="t-lead mt-5">One form covers all three. It is for people aged 18 or over.</p>
+      <section aria-labelledby="ways-h">
+        <div className="wrap py-14">
+          <h2 id="ways-h" data-reveal="up" className="t-display text-navy">Three ways in.</h2>
+          <p className="t-lead mt-4">One form covers all three. It is for people aged 18 or over.</p>
         </div>
-        <ul className="border-t border-navy lg:col-span-8">
+        <ul>
           {ways.map((w, i) => (
-            <li key={w.name} data-reveal="up" style={{ "--d": `${i * 0.1}s` } as React.CSSProperties} className="grid gap-3 border-b border-navy py-8 md:grid-cols-[14rem_1fr]">
-              <h3 className="font-shout text-5xl uppercase leading-none text-navy">{w.name}</h3>
-              <div>
-                <p className="t-lead max-w-[46ch]">{w.text}</p>
-                <a href="#register" className="link-arrow mt-3 text-red">{w.action} <ArrowDown aria-hidden="true" size={16} /></a>
+            <li key={w.name} className={toneClass[(["navy", "green", "blue"] as const)[i]!]}>
+              <div className="wrap grid items-center gap-4 py-12 lg:grid-cols-12">
+                <h3 className="font-shout text-[clamp(3.75rem,10vw,9rem)] uppercase leading-[0.95] lg:col-span-7">{w.name}</h3>
+                <div className="lg:col-span-5">
+                  <p className="t-lead max-w-[42ch]">{w.text}</p>
+                  <a href="#register" className="btn btn-tone mt-5">{w.action} <ArrowDown aria-hidden="true" size={16} /></a>
+                </div>
               </div>
             </li>
           ))}

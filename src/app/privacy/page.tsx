@@ -9,8 +9,8 @@ export const metadata: Metadata = pageMeta("Privacy notice", "What this website 
 export default function Privacy() {
   return (
     <>
-      <PageHead title={["Privacy notice"]} lead="What this website collects and why.">
-        <p className="inline-block border border-stone px-3 py-1 text-sm font-semibold text-stone">Draft · needs legal review before launch</p>
+      <PageHead tone="navy" title={["Privacy notice"]} lead="What this website collects and why.">
+        <p className="inline-block border border-current px-3 py-1 text-sm font-semibold">Draft · needs legal review before launch</p>
       </PageHead>
       <div className="wrap section">
       <div className="prose-civic max-w-2xl lg:ml-[25%]">

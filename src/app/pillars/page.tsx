@@ -15,7 +15,7 @@ export default function Pillars() {
       <section id="all-pillars" aria-labelledby="all-h">
         <div className="wrap section">
           <h2 id="all-h" data-reveal="up" className="t-display mb-14 text-navy">All five.</h2>
-          <PillarIndex />
+          <div className="-mx-[clamp(1.25rem,4vw,4rem)]"><PillarIndex /></div>
           <Link href="/did-you-know" className="link-arrow mt-12 text-navy">Did you know? Facts that make the case <ArrowRight aria-hidden="true" size={16} /></Link>
         </div>
       </section>

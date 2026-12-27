@@ -16,7 +16,7 @@ export default function YouthVoices() {
   const featured = stories.find((s) => s.featured);
   return (
     <>
-      <PageHead kicker="Youth Voices · Real people, with consent" title={["Youth", "voices."]} lead="What we see on our street is evidence. Say it, and be heard." />
+      <PageHead tone="red" kicker="Youth Voices · Real people, with consent" title={["Youth", "voices."]} lead="What we see on our street is evidence. Say it, and be heard." />
 
       <section aria-labelledby="featured-h" className="wrap section">
         {featured ? (

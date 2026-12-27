@@ -9,11 +9,11 @@ export function Footer() {
     <footer className="on-dark bg-navy pb-16 text-parchment">
       <Stripes className="h-3" />
       <div className="wrap grid gap-x-12 gap-y-14 py-16 lg:grid-cols-12 lg:py-24">
-        <div className="space-y-10 lg:col-span-6">
+        <div className="space-y-10 lg:col-span-12">
           <Logo variant="stacked-dark" className="h-auto w-28" />
-          <p className="t-title max-w-[14ch]">Our future. Our voices. <span className="text-gold">Our seat at the table.</span></p>
+          <p className="t-poster">Our future. Our voices. <span className="text-gold">Our seat at the table.</span></p>
         </div>
-          <nav aria-label="Footer" className="lg:col-span-6">
+          <nav aria-label="Footer" className="lg:col-span-12">
             <h2 className="t-kicker text-gold">Explore</h2>
             <ul className="mt-4 grid grid-cols-1 gap-x-8 border-t border-parchment/30 pt-2 min-[420px]:grid-cols-2">
               {[...navigation, { href: "/did-you-know", label: "Did You Know?" }, { href: "/privacy", label: "Privacy" }].map((item) => (

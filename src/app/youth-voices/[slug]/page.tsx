@@ -36,7 +36,7 @@ export default async function StoryPage({ params }: PageProps<"/youth-voices/[sl
     <>
       <ReadingProgress target="story" />
       <article id="story">
-        <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/youth-voices", label: "Youth Voices" }, { label: story.category }]} kicker={story.category} title={[story.title]} lead={story.summary}>
+        <PageHead tone="green" crumbs={[{ href: "/", label: "Home" }, { href: "/youth-voices", label: "Youth Voices" }, { label: story.category }]} kicker={story.category} title={[story.title]} lead={story.summary}>
           {story.status === "placeholder" && <p><DraftBadge /></p>}
         </PageHead>
         <div className="wrap max-w-5xl">

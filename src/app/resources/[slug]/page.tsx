@@ -27,8 +27,8 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
   return (
     <>
       <ReadingProgress target="article" />
-      <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: resource.title }]} kicker={resource.type} title={[resource.title]} lead={resource.description}>
-        {resource.status === "sourced" && <p className="t-caption inline-block border border-navy px-3 py-1.5 text-navy">Prepared from published sources · awaiting Project 2029 approval</p>}
+      <PageHead tone="navy" crumbs={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: resource.title }]} kicker={resource.type} title={[resource.title]} lead={resource.description}>
+        {resource.status === "sourced" && <p className="t-caption inline-block border border-current px-3 py-1.5">Prepared from published sources · awaiting Project 2029 approval</p>}
       </PageHead>
 
       <div className="wrap section grid gap-14 lg:grid-cols-12">

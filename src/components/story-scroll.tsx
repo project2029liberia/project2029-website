@@ -1,44 +1,73 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Native scrolling throughout. The words move; on wide screens the picture stays
- * and changes with the chapter being read. A tab bar says where you are.
+ * Native scrolling throughout. Each chapter is a poster that slides up over the
+ * one before it. A tab bar says where you are.
  */
 export function StoryScroll({ chapters, children }: { chapters: string[]; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const bar = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
 
+  // Scenes stick on top of one another, so their place on the page is worked out from their heights.
+  const places = () => {
+    // A queued frame or observer can still fire while the page is being left.
+    const body = root.current?.querySelector(".story-body");
+    if (!body) return [];
+    let top = body.getBoundingClientRect().top + window.scrollY;
+    return [...body.querySelectorAll<HTMLElement>(".story-scene")].map((scene) => {
+      const place = { scene, top };
+      top += scene.offsetHeight;
+      return place;
+    });
+  };
+  const header = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 7.5;
+
   const go = (i: number) => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    root.current!.querySelectorAll("[data-words]")[i]?.scrollIntoView({ block: "center", behavior: calm ? "instant" : "smooth" });
+    window.scrollTo({ top: places()[i]!.top - header(), behavior: calm ? "instant" : "smooth" });
   };
 
   useEffect(() => {
     const el = root.current!;
-    const words = [...el.querySelectorAll("[data-words]")];
     let frame = 0;
     const read = () => {
       frame = 0;
-      // The chapter being read is the last one whose words have passed 60% of the screen.
-      const line = window.innerHeight * 0.6;
-      setCurrent(Math.max(0, words.findLastIndex((w) => w.getBoundingClientRect().top < line)));
+      const line = window.scrollY + window.innerHeight * 0.6;
+      setCurrent(Math.max(0, places().findLastIndex((p) => p.top < line)));
     };
     const queue = () => { frame ||= requestAnimationFrame(read); };
-    read();
+    const measure = () => {
+      // A poster taller than the screen sticks only once its foot has been seen.
+      for (const { scene } of places()) scene.style.setProperty("--stick", `${Math.min(header(), window.innerHeight - scene.offsetHeight)}px`);
+      queue();
+    };
+    // Keyboard focus must never sit under the next poster.
+    const reveal = (event: FocusEvent) => {
+      const target = event.target as HTMLElement;
+      const scene = target.closest(".story-scene");
+      const next = scene?.nextElementSibling;
+      if (scene && next && next.getBoundingClientRect().top < target.getBoundingClientRect().bottom) go([...scene.parentElement!.children].indexOf(scene));
+    };
+    const sizes = new ResizeObserver(measure);
+    el.querySelectorAll(".story-scene").forEach((scene) => sizes.observe(scene));
     window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    window.addEventListener("resize", measure);
+    el.addEventListener("focusin", reveal);
     return () => {
       cancelAnimationFrame(frame);
+      sizes.disconnect();
       window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
+      window.removeEventListener("resize", measure);
+      el.removeEventListener("focusin", reveal);
     };
+    // Everything used here reads from refs, so this runs once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    root.current!.querySelectorAll("[data-art]").forEach((art, i) => art.toggleAttribute("data-on", i === current));
     // Keep the active tab in view where the bar scrolls sideways, without moving the page.
     const list = bar.current!;
     const tab = list.children[current] as HTMLElement;
@@ -46,7 +75,7 @@ export function StoryScroll({ chapters, children }: { chapters: string[]; childr
   }, [current]);
 
   return (
-    <section ref={root} aria-label="The story" data-scene={current} className="story" style={{ "--scenes": chapters.length } as CSSProperties}>
+    <section ref={root} aria-label="The story" data-scene={current} className="story">
       <nav ref={bar} aria-label="Story chapters" className="story-tabs">
         {chapters.map((name, i) => (
           <button key={name} type="button" aria-current={i === current ? "step" : undefined} onClick={() => go(i)}>
@@ -55,7 +84,7 @@ export function StoryScroll({ chapters, children }: { chapters: string[]; childr
           </button>
         ))}
       </nav>
-      <div className="story-body wrap">
+      <div className="story-body">
         {children}
       </div>
     </section>

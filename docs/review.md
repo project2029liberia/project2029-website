@@ -20,6 +20,10 @@ The home page now opens with a six-chapter scroll story (something close to home
 
 Watch and Follow us are icon-only on phones; a Join button sits in the phone header; the story shows the current chapter, has larger tap areas and a scroll cue; breadcrumb links are 44px tall; the About section menu stays under the header.
 
+## Poster redesign (27 December 2026)
+
+A bolder pass on top of the layout below: each story chapter is a full-screen poster in one brand colour that slides up over the last, inner pages open on a full colour field with very large titles, the pillars, ways to take part and sourced figures are colour bands, and a sign-off band on the home page moves only as the reader scrolls. Posters do not stick without scripting or with reduced motion. Gold and the other flag colours are now used as fields, so red is no longer the only accent.
+
 ## Ledger redesign (27 December 2026)
 
 Every page now shares one layout: paper background, navy ink, red as the only accent, thin rules instead of colour slabs and cards, and an off-centre page opening (`PageHead`). The home, About and Pillars stories use native scrolling: on wide screens the words move and the picture holds; on phones the chapters stack. The empty-chair and 73-seat artwork are no longer used on page openings. This replaces the pinned, full-screen colour chapters described above.

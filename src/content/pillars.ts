@@ -56,11 +56,8 @@ export const pillars: Pillar[] = [
 
 export const getPillar = (slug: string) => pillars.find((p) => p.slug === slug);
 
-/** Field colour and approved text pairing for each tone. Lives here so server and client share it. */
-export const toneClass: Record<PillarTone, string> = {
-  red: "bg-red text-white on-dark",
-  green: "bg-green text-white on-dark",
-  blue: "bg-blue text-parchment on-dark",
-  navy: "bg-navy text-parchment on-dark",
-  parchment: "bg-parchment text-navy",
+/** Colour field and its approved text pairing (defined in globals.css). Lives here so server and client share it. */
+export const toneClass: Record<PillarTone | "gold" | "ink", string> = {
+  red: "tone tone-red on-dark", green: "tone tone-green on-dark", blue: "tone tone-blue on-dark", navy: "tone tone-navy on-dark",
+  ink: "tone tone-ink on-dark", gold: "tone tone-gold", parchment: "tone tone-parchment",
 };

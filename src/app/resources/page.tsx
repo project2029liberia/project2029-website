@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BillStepper } from "@/components/bill-stepper";
-import { Art } from "@/components/art";
 import { PageHead } from "@/components/page-opening";
 import { ResourceLibrary } from "@/components/resource-library";
 import { illustrations } from "@/content/illustrations";
@@ -13,8 +13,8 @@ export const metadata: Metadata = pageMeta("Resources", "Plain-language civic gu
 export default function Resources() {
   return (
     <>
-      <PageHead kicker="Resources" title={["Read it.", "Then ask."]} lead="Plain-language guides to how Liberia's Legislature works. Small files, sources on every one."
-        figure={<Art art={illustrations.studyCircle} priority sizes="(min-width: 64rem) 40vw, 100vw" />} />
+      <PageHead tone="blue" kicker="Resources" title={["Read it.", "Then ask."]} lead="Plain-language guides to how Liberia's Legislature works. Small files, sources on every one."
+        figure={<div className="pasted mx-auto max-w-sm"><Image src={illustrations.studyCircle.src} alt={illustrations.studyCircle.alt} priority sizes="22rem" className="h-auto w-full" /></div>} />
 
       <section aria-labelledby="library-h">
         <div className="wrap section">

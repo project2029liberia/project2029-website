@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Art } from "@/components/art";
 import { PageHead } from "@/components/page-opening";
 import { illustrations } from "@/content/illustrations";
 import { getPillar, pillars } from "@/content/pillars";
@@ -26,9 +26,9 @@ export default async function PillarPage({ params }: PageProps<"/pillars/[slug]"
 
   return (
     <>
-      <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/pillars", label: "Our Pillars" }, { label: pillar.title }]}
+      <PageHead tone={pillar.tone} crumbs={[{ href: "/", label: "Home" }, { href: "/pillars", label: "Our Pillars" }, { label: pillar.title }]}
         kicker={`Pillar ${pillar.number}`} title={[pillar.title]} lead={pillar.idea}
-        figure={<Art art={art} priority sizes="(min-width: 64rem) 40vw, 90vw" className="mx-auto max-w-lg" imgClassName="max-h-[30rem] object-contain" />} />
+        figure={<div className="pasted mx-auto max-w-sm"><Image src={art.src} alt={art.alt} priority sizes="22rem" className="h-auto w-full" /></div>} />
 
       <div className="wrap section grid gap-14 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
