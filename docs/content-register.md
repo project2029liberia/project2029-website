@@ -13,20 +13,20 @@ Status: **Sourced** = matches the cited document, not yet approved by Project 20
 
 | Statement | Where | Source | Source date | Status |
 |---|---|---|---|---|
-| The House of Representatives has 73 seats, one per electoral district | Home, fact sheet | E | 2023 | Sourced |
-| The Senate has 30 seats, two for each of 15 counties | Home, fact sheet | E; C Art. 45 | 2023; 1986 | Sourced |
-| Minimum age: House 25, Senate 30 | Home, who-can-stand | C Art. 30 | 1986 | Sourced |
+| The House of Representatives has 73 seats, one per electoral district | fact sheet | E | 2023 | Sourced |
+| The Senate has 30 seats, two for each of 15 counties | fact sheet | E; C Art. 45 | 2023; 1986 | Sourced |
+| Minimum age: House 25, Senate 30 | who-can-stand | C Art. 30 | 1986 | Sourced |
 | One year's domicile and taxpayer status to stand | who-can-stand | C Art. 30 | 1986 | Sourced |
-| Citizens aged 18 or over may register and vote | Home, who-can-stand | C Art. 77(b) | 1986 | Sourced |
+| Citizens aged 18 or over may register and vote | who-can-stand | C Art. 77(b) | 1986 | Sourced |
 | Representatives serve 6 years, Senators 9 | who-can-stand, fact sheet | C Arts. 48, 45 | 1986 | Sourced |
-| Both houses must pass legislation | bill-to-law, bill steps | C Art. 29 | 1986 | Sourced |
-| Revenue bills start in the House | Home, bill-to-law, public-money | C Art. 34(d)(i) | 1986 | Sourced |
-| The Legislature levies taxes, borrows and appropriates | Home, fact sheet | C Art. 34(d) | 1986 | Sourced |
+| Both houses must pass legislation | Home story (chapter 3), bill-to-law, bill steps | C Art. 29 | 1986 | Sourced |
+| Revenue bills start in the House | bill-to-law, public-money | C Art. 34(d)(i) | 1986 | Sourced |
+| The Legislature levies taxes, borrows and appropriates | fact sheet | C Art. 34(d) | 1986 | Sourced |
 | The Legislature can create counties and sub-divisions | fact sheet | C Art. 34 | 1986 | Sourced |
 | Each house sets rules and committees | bill-to-law | C Art. 38 | 1986 | Sourced |
 | Presidential approval, veto, two-thirds override, 20 days | bill-to-law | C Art. 35 | 1986 | Sourced |
 | Regular session begins the second working Monday of January | fact sheet | C Art. 32(a) | 1986 | Sourced |
-| Equal access to education, to the extent of resources | Home, public-money | C Art. 6 | 1986 | Sourced |
+| Equal access to education, to the extent of resources | public-money | C Art. 6 | 1986 | Sourced |
 
 The Constitution text is the 1986 version with amendments as published by the source. A Liberian legal reviewer should confirm no later amendment or statute changes these before launch.
 
@@ -39,6 +39,7 @@ The Constitution text is the 1986 version with amendments as published by the so
 | Non-partisan; no candidate or party endorsement | Brand Guidelines | Brand |
 | Consent rules for words and photographs, including under-18s | Brand Guidelines | Brand |
 | Pillar names, aims, descriptions and key activities | Public Identity & Positioning Framework | Working draft |
+| Home page story: six chapters from daily costs to taking part, including "Public decisions touch all three" | Written for this build | Draft |
 | Did You Know page text and actions | Written for this build | Draft |
 | About page narrative, FAQs, privacy notice | Written for this build | Draft |
 

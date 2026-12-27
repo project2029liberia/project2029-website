@@ -156,3 +156,53 @@ details[open] .faq-icon { rotate: 45deg; }
 
 @media print { header, footer, .no-print { display: none !important; } [data-reveal] { opacity: 1 !important; transform: none !important; } }
 
+
+/*
+ * The home page story. By default the scenes stack and read as an ordinary page.
+ * With scripting and motion, they pin, and each one rises over the last as you scroll.
+ */
+.story { --story-title: clamp(2.75rem, 11vw, 6.5rem); }
+.story-scene { position: relative; }
+.story-grid { display: flex; flex-direction: column; gap: 2rem; padding-block: 3.5rem; }
+.story-frame { display: flex; justify-content: center; padding-bottom: 1.75rem; }
+.story-picture { width: min(100%, 32rem, 70svh * var(--ratio)); aspect-ratio: var(--ratio); }
+.story-track { display: none; }
+@media (min-width: 64rem) {
+  .story { --story-title: clamp(4rem, min(7.4vw, 12.5svh), 8rem); }
+  .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4rem; }
+  .story-flip > .story-art { order: -1; }
+}
+
+/* Keep in step with PINNED in story-scroll.tsx. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  .story { height: calc(100svh - 4.5rem + (var(--scenes) - 1) * 110svh); }
+  .story-stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); overflow: hidden; }
+  .story-scene { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--e, 0)) * 100%) 0 0 0); }
+  .story-scene:first-child { --e: 1; }
+  .story-grid { height: 100%; padding-block: 2.75rem 5.25rem; }
+  /* At the very top the preview strip and tall header push the stage down, so the opening keeps clear. */
+  .story-scene:first-child .story-grid { padding-bottom: 8.5rem; }
+  /* Words and picture arrive just behind their own colour field. */
+  .story-words { translate: 0 calc((1 - var(--e, 0)) * 3rem); }
+  .story-art { display: flex; flex-direction: column; align-self: stretch; min-height: 0; translate: 0 calc((1 - var(--e, 0)) * 9rem); }
+  .story-frame { flex: 1; min-height: 0; align-items: center; container-type: size; }
+  .story-picture { width: min(100cqw, 100cqh * var(--ratio)); }
+  /* A gold edge leads each chapter up over the last. */
+  .story-scene:not(:first-child)::before { content: ""; position: absolute; z-index: 1; inset-inline: 0; top: calc((1 - var(--e, 0)) * 100%); height: 4px; background: var(--color-gold); opacity: calc((1 - var(--e, 0)) * 20); }
+  .story-scene:first-child { --story-title: clamp(2.5rem, min(10vw, 6.2svh), 5rem); }
+  .story-track { position: absolute; z-index: 10; top: 0.75rem; left: 50%; translate: -50% 0; display: flex; width: min(22rem, 80%); padding-inline: 0.5rem; background: var(--color-ink); border-radius: 99px; }
+  .story-track button { position: relative; flex: 1; height: 1.5rem; cursor: pointer; }
+  .story-track button::after { content: ""; position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; translate: -50% -50%; border-radius: 99px; background: var(--color-parchment); }
+  .story-baton { position: absolute; z-index: 1; pointer-events: none; top: 50%; width: 2rem; height: 0.6rem; border-radius: 99px; background: var(--color-gold); translate: -50% -50%;
+    left: calc(0.5rem + (100% - 1rem) * (1 / var(--scenes) / 2 + var(--s, 0) * (1 - 1 / var(--scenes)))); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (max-width: 63.99rem) {
+  .story { --story-title: clamp(2.5rem, min(11.5vw, 7svh), 5rem); }
+  .story-grid { gap: 1rem; padding-block: 2.75rem 4.75rem; }
+  .story-art { flex: 1; order: -1; }
+  .story-extra { display: none; }
+  .story-words .t-lead { margin-top: 0.75rem; font-size: 1.05rem; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (min-width: 64rem) {
+  .story-scene:first-child { --story-title: clamp(3.5rem, min(6.4vw, 10.5svh), 7rem); }
+}

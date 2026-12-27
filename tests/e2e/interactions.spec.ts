@@ -52,8 +52,9 @@ test("content is visible without JavaScript", async ({ browser, isMobile, baseUR
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto("/");
-  await page.getByRole("heading", { name: /did you know/i }).scrollIntoViewIfNeeded();
-  await expect(page.getByText("seats in the House of Representatives")).toBeVisible();
+  const end = page.getByRole("heading", { name: /your turn/i });
+  await end.scrollIntoViewIfNeeded();
+  await expect(end).toBeVisible();
   await context.close();
 });
 
@@ -105,4 +106,14 @@ test("header does not jitter near the top of a page", async ({ page }) => {
     });
     expect(flips, `scroll position ${y}`).toBe(0);
   }
+});
+
+test("home story advances with scrolling, rewinds, and jumps by chapter", async ({ page }) => {
+  await page.goto("/");
+  const story = page.getByRole("region", { name: "The story" });
+  await expect(story).toHaveAttribute("data-scene", "0");
+  await story.getByRole("button", { name: "Your turn" }).click();
+  await expect(story).toHaveAttribute("data-scene", "5", { timeout: 8000 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(story).toHaveAttribute("data-scene", "0", { timeout: 8000 });
 });

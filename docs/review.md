@@ -12,6 +12,10 @@ The Stitch export set the direction: parchment and navy editorial layout, large 
 
 The original export was not modified.
 
+## Home page story (27 December 2026)
+
+The home page now opens with a six-chapter scroll story (something close to home, a voice, learning, preparing, the handover, your turn) in place of the empty-chair opening and seat question. Scenes pin and rise over one another with a baton marker showing progress. With reduced motion, no JavaScript or a very short screen they stack as ordinary sections. No new pictures or video.
+
 ## Motion
 
 Headline line reveals, a red curtain over hero art, staggered stripes, the chair ring, one-time scroll reveals, pillar hover and focus panel, image zoom, button states, page fade, reading progress and section highlighting. All movement is off under `prefers-reduced-motion`. Only content below the screen is hidden before reveal, so the page reads without JavaScript.
